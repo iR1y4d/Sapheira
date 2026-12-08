@@ -56,7 +56,7 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 88px;
+      height: 82px;
       background: rgba(2, 6, 16, 0.92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -143,23 +143,24 @@
     .atelier {
       max-width: 1440px;
       margin: 0 auto;
-      padding: 28px 46px 40px;
+      padding: 24px 46px 40px;
       display: grid;
-      grid-template-columns: minmax(340px, 0.92fr) minmax(380px, 1.08fr);
-      gap: 44px;
-      min-height: calc(100vh - 88px);
-      align-items: stretch;
+      grid-template-columns: minmax(340px, 0.9fr) minmax(380px, 1.1fr);
+      gap: 42px;
+      align-items: start;
     }
 
-    /* Left: Bare Hand Stage */
+    /* Left: Sticky Bare Hand Stage */
     .hand-stage {
-      position: relative;
+      position: sticky;
+      top: 106px;
       background: var(--light);
       color: var(--ink);
       border-radius: 24px;
       overflow: hidden;
-      min-height: 620px;
-      max-height: calc(100vh - 156px);
+      height: calc(100vh - 134px);
+      min-height: 580px;
+      max-height: 820px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -173,13 +174,13 @@
 
     .hand-badge-top {
       position: absolute;
-      top: 24px;
-      left: 26px;
-      right: 26px;
+      top: 22px;
+      left: 24px;
+      right: 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      z-index: 5;
+      z-index: 6;
       pointer-events: none;
     }
 
@@ -241,7 +242,9 @@
       -webkit-user-drag: none;
     }
 
-    .hand-layer--ringed {
+    /* Ring layers sit above bare hand */
+    .hand-layer--ring {
+      z-index: 2;
       opacity: 0;
       clip-path: circle(0% at 62.9% 38.2%);
       transition:
@@ -250,16 +253,38 @@
       will-change: opacity, clip-path;
     }
 
-    .hand-layer--ringed.is-worn {
+    .hand-layer--ring.is-worn {
       opacity: 1;
       clip-path: circle(145% at 62.9% 38.2%);
     }
 
-    /* Subtle radial sparkle bloom on ring finger */
-    .finger-bloom {
+    /* Wrist mask wrapper isolates ONLY the wrist/bracelet zone above any ring layer */
+    .wrist-crop {
       position: absolute;
-      left: 62.9%;
-      top: 38.2%;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 60%, #000 66%);
+      mask-image: linear-gradient(to bottom, transparent 60%, #000 66%);
+    }
+
+    .hand-layer--bracelet {
+      opacity: 0;
+      clip-path: circle(0% at 28% 77%);
+      transition:
+        opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+        clip-path 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, clip-path;
+    }
+
+    .hand-layer--bracelet.is-worn {
+      opacity: 1;
+      clip-path: circle(95% at 28% 77%);
+    }
+
+    /* Subtle radial sparkle blooms on finger and wrist */
+    .spark-bloom {
+      position: absolute;
       width: 140px;
       height: 140px;
       transform: translate(-50%, -50%) scale(0.3);
@@ -269,7 +294,25 @@
       z-index: 4;
     }
 
-    .finger-bloom--blue {
+    .spark-bloom--finger {
+      left: 62.9%;
+      top: 38.2%;
+    }
+
+    .spark-bloom--wrist {
+      left: 28%;
+      top: 77%;
+      width: 170px;
+      height: 170px;
+      background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.85) 0%,
+        rgba(185, 205, 240, 0.35) 45%,
+        transparent 72%
+      );
+    }
+
+    .spark-bloom--blue {
       background: radial-gradient(
         circle,
         rgba(58, 116, 255, 0.72) 0%,
@@ -278,7 +321,7 @@
       );
     }
 
-    .finger-bloom--red {
+    .spark-bloom--red {
       background: radial-gradient(
         circle,
         rgba(214, 48, 82, 0.72) 0%,
@@ -287,12 +330,30 @@
       );
     }
 
+    .spark-bloom--crystal {
+      background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.88) 0%,
+        rgba(195, 212, 240, 0.35) 45%,
+        transparent 72%
+      );
+    }
+
+    .spark-bloom--golden {
+      background: radial-gradient(
+        circle,
+        rgba(212, 175, 95, 0.78) 0%,
+        rgba(184, 155, 94, 0.3) 45%,
+        transparent 72%
+      );
+    }
+
     /* Bottom status bar inside light stage */
     .hand-footer {
       position: absolute;
-      left: 24px;
-      right: 24px;
-      bottom: 22px;
+      left: 22px;
+      right: 22px;
+      bottom: 20px;
       z-index: 6;
       display: flex;
       align-items: center;
@@ -300,14 +361,14 @@
       gap: 12px;
       padding: 12px 18px;
       border-radius: 16px;
-      background: rgba(233, 237, 245, 0.84);
+      background: rgba(233, 237, 245, 0.86);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(7, 13, 28, 0.12);
     }
 
     .hand-status-label {
-      font-size: 11px;
+      font-size: 10px;
       text-transform: uppercase;
       letter-spacing: 0.28em;
       color: var(--body-copy);
@@ -316,18 +377,21 @@
     }
 
     .hand-status-name {
-      font-size: 19px;
+      font-size: 17px;
       font-weight: 700;
       color: var(--ink);
+      line-height: 1.25;
     }
 
     .clear-ring-btn {
-      padding: 9px 18px;
+      padding: 8px 16px;
       border-radius: 999px;
       border: 1px solid rgba(7, 13, 28, 0.28);
       font-size: 13px;
       color: var(--ink);
-      transition: background 0.25s ease, color 0.25s ease, opacity 0.25s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
     .clear-ring-btn:hover {
@@ -339,12 +403,11 @@
       display: none;
     }
 
-    /* Right: Rings & Accessories Catalog */
+    /* Right: Rings & Bracelets Catalog */
     .catalog-panel {
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      padding: 8px 0;
+      padding: 4px 0 20px;
     }
 
     .catalog-eyebrow {
@@ -352,31 +415,31 @@
       text-transform: uppercase;
       letter-spacing: 0.45em;
       color: rgba(255, 255, 255, 0.65);
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .catalog-title {
-      font-size: 52px;
+      font-size: 46px;
       font-weight: 700;
       letter-spacing: -0.015em;
       line-height: 1.05;
       color: #fff;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .catalog-desc {
-      font-size: 16px;
-      line-height: 1.6;
+      font-size: 15px;
+      line-height: 1.58;
       color: var(--grey);
-      max-width: 520px;
-      margin-bottom: 32px;
+      max-width: 540px;
+      margin-bottom: 26px;
     }
 
     .section-label-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .section-label {
@@ -387,63 +450,74 @@
     }
 
     .section-count {
-      font-size: 13px;
+      font-size: 12px;
       color: rgba(255, 255, 255, 0.5);
     }
 
-    /* Ring Cards */
-    .ring-grid {
+    /* Jewelry Cards Grid */
+    .item-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-      margin-bottom: 34px;
+      gap: 16px;
+      margin-bottom: 28px;
     }
 
-    .ring-card {
+    .item-card {
       position: relative;
       background: var(--card-bg);
       border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 20px;
-      padding: 20px 20px 22px;
+      border-radius: 18px;
+      padding: 16px 18px 18px;
       text-align: left;
       display: flex;
       flex-direction: column;
       transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
     }
 
-    .ring-card:hover {
+    .item-card:hover {
       border-color: rgba(255, 255, 255, 0.45);
       transform: translateY(-2px);
     }
 
-    .ring-card.is-active[data-ring="blue"] {
+    .item-card.is-active[data-accent="blue"] {
       border-color: #3a74ff;
-      box-shadow: 0 0 0 1px rgba(58, 116, 255, 0.35), 0 16px 36px rgba(30, 58, 138, 0.28);
+      box-shadow: 0 0 0 1px rgba(58, 116, 255, 0.35), 0 14px 32px rgba(30, 58, 138, 0.28);
     }
 
-    .ring-card.is-active[data-ring="red"] {
+    .item-card.is-active[data-accent="red"] {
       border-color: #c93b55;
-      box-shadow: 0 0 0 1px rgba(201, 59, 85, 0.35), 0 16px 36px rgba(153, 27, 51, 0.28);
+      box-shadow: 0 0 0 1px rgba(201, 59, 85, 0.35), 0 14px 32px rgba(153, 27, 51, 0.28);
     }
 
-    .ring-card-top {
+    .item-card.is-active[data-accent="crystal"] {
+      border-color: rgba(226, 232, 240, 0.85);
+      box-shadow: 0 0 0 1px rgba(226, 232, 240, 0.3), 0 14px 32px rgba(148, 163, 184, 0.2);
+    }
+
+    .item-card.is-active[data-accent="golden"] {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px rgba(184, 155, 94, 0.4), 0 14px 32px rgba(184, 155, 94, 0.22);
+    }
+
+    .item-card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 6px;
+      gap: 8px;
+      margin-bottom: 4px;
     }
 
-    .ring-card-sub {
+    .item-card-sub {
       font-size: 10px;
       text-transform: uppercase;
-      letter-spacing: 0.32em;
-      color: rgba(255, 255, 255, 0.6);
+      letter-spacing: 0.28em;
+      color: rgba(255, 255, 255, 0.58);
     }
 
-    .ring-card-pill {
+    .item-card-pill {
       font-size: 10px;
       text-transform: uppercase;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.18em;
       padding: 4px 10px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.08);
@@ -451,29 +525,39 @@
       transition: background 0.25s ease, color 0.25s ease;
     }
 
-    .ring-card.is-active[data-ring="blue"] .ring-card-pill {
+    .item-card.is-active[data-accent="blue"] .item-card-pill {
       background: var(--accent);
       color: #fff;
     }
 
-    .ring-card.is-active[data-ring="red"] .ring-card-pill {
+    .item-card.is-active[data-accent="red"] .item-card-pill {
       background: var(--ruby);
       color: #fff;
     }
 
-    .ring-card-thumb {
+    .item-card.is-active[data-accent="crystal"] .item-card-pill {
+      background: #e2e8f0;
+      color: var(--ink);
+    }
+
+    .item-card.is-active[data-accent="golden"] .item-card-pill {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    .item-card-thumb {
       width: 100%;
-      aspect-ratio: 1 / 0.85;
+      aspect-ratio: 1 / 0.78;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 4px 0 8px;
+      margin: 2px 0 6px;
       overflow: hidden;
     }
 
-    .ring-card-thumb img {
-      width: 86%;
-      height: 86%;
+    .item-card-thumb img {
+      width: 84%;
+      height: 84%;
       object-fit: contain;
       display: block;
       -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
@@ -481,24 +565,24 @@
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .ring-card:hover .ring-card-thumb img {
-      transform: scale(1.05);
+    .item-card:hover .item-card-thumb img {
+      transform: scale(1.06);
     }
 
-    .ring-card-name {
-      font-size: 24px;
+    .item-card-name {
+      font-size: 20px;
       font-weight: 700;
       letter-spacing: -0.01em;
       color: #fff;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
-    .ring-card-meta {
-      font-size: 13px;
+    .item-card-meta {
+      font-size: 12px;
       color: var(--grey);
     }
 
-    /* Accessories List — matching Section 2 hairline aesthetic */
+    /* Other Accessories Preview List */
     .acc-list {
       list-style: none;
       border-top: 1px solid rgba(255, 255, 255, 0.14);
@@ -510,13 +594,13 @@
 
     .acc-btn {
       width: 100%;
-      padding: 15px 4px;
+      padding: 13px 4px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       text-align: left;
-      transition: padding-left 0.25s ease, color 0.25s ease;
+      transition: padding-left 0.25s ease;
     }
 
     .acc-btn:hover {
@@ -530,7 +614,7 @@
     }
 
     .acc-name {
-      font-size: 18px;
+      font-size: 17px;
       color: #fff;
     }
 
@@ -610,6 +694,8 @@
       }
 
       .hand-stage {
+        position: relative;
+        top: 0;
         min-height: 460px;
         height: 58vh;
         max-height: 540px;
@@ -619,7 +705,7 @@
         font-size: 36px;
       }
 
-      .ring-grid {
+      .item-grid {
         grid-template-columns: 1fr;
       }
 
@@ -668,8 +754,8 @@
   </nav>
 
   <main class="atelier">
-    <!-- Left: Bare Hand + Interactive Try-on & Hover Zoom -->
-    <section class="hand-stage" id="handStage" aria-label="Hand ring try-on preview">
+    <!-- Left: Bare Hand + Layered Ring & Bracelet Try-On + Hover Zoom -->
+    <section class="hand-stage" id="handStage" aria-label="Hand ring and bracelet try-on preview">
       <div class="hand-badge-top">
         <span class="hand-eyebrow">Atelier Try-On</span>
         <span class="zoom-hint">Hover hand to zoom</span>
@@ -677,63 +763,132 @@
 
       <div class="hand-zoom" id="handZoom">
         <div class="hand-motion" id="handMotion">
-          <img class="hand-layer" src="./assests/handBare.webp" alt="Bare hand ready for ring try-on" />
-          <img class="hand-layer hand-layer--ringed" id="handBlue" src="./assests/hand.webp" alt="Hand wearing the Royal Blue Sapphire oval solitaire ring" />
-          <img class="hand-layer hand-layer--ringed" id="handRed" src="./assests/hand_red.webp" alt="Hand wearing the Crimson Ruby oval solitaire ring" />
-          <div class="finger-bloom" id="fingerBloom" aria-hidden="true"></div>
+          <!-- Base bare hand -->
+          <img class="hand-layer" src="./assests/handBare.webp" alt="Bare hand ready for jewellery try-on" />
+
+          <!-- Ring layers -->
+          <img class="hand-layer hand-layer--ring" id="handRingBlue" src="./assests/hand.webp" alt="Hand wearing Royal Blue Sapphire ring" />
+          <img class="hand-layer hand-layer--ring" id="handRingRed" src="./assests/hand_red.webp" alt="Hand wearing Crimson Ruby ring" />
+          <img class="hand-layer hand-layer--ring" id="handRingCrystal" src="./assests/hand_crystal ring.webp" alt="Hand wearing Brilliant Solitaire ring" />
+          <img class="hand-layer hand-layer--ring" id="handRingGolden" src="./assests/hand_crystal golden ring.webp" alt="Hand wearing Aurelia Pear gold ring" />
+
+          <!-- Bracelet layers masked strictly to wrist region so any ring + any bracelet combine seamlessly -->
+          <div class="wrist-crop">
+            <img class="hand-layer hand-layer--bracelet" id="handBraceletCrystal" src="./assests/hand_crystal bracelet.webp" alt="Wrist wearing Multi-Cut Diamond Tennis bracelet" />
+            <img class="hand-layer hand-layer--bracelet" id="handBraceletSilver" src="./assests/hand_selver bracelet.webp" alt="Wrist wearing Pavé Link bracelet" />
+          </div>
+
+          <!-- Finger & Wrist sparkle blooms -->
+          <div class="spark-bloom spark-bloom--finger" id="fingerBloom" aria-hidden="true"></div>
+          <div class="spark-bloom spark-bloom--wrist" id="wristBloom" aria-hidden="true"></div>
         </div>
       </div>
 
       <div class="hand-footer">
         <div>
-          <span class="hand-status-label">Currently Shown</span>
+          <span class="hand-status-label">Currently Worn</span>
           <span class="hand-status-name" id="handStatusName">Bare Hand</span>
         </div>
-        <button type="button" class="clear-ring-btn" id="clearRingBtn" hidden>Remove Ring</button>
+        <button type="button" class="clear-ring-btn" id="clearAllBtn" hidden>Clear All</button>
       </div>
     </section>
 
-    <!-- Right: Rings & Accessories -->
+    <!-- Right: Rings + Bracelets + Other Accessories -->
     <section class="catalog-panel" aria-label="Gemstones and accessories">
       <p class="catalog-eyebrow">The Collection</p>
       <h1 class="catalog-title">Gemstones &amp; Settings</h1>
       <p class="catalog-desc">
-        Select a solitaire below to try it on the hand. Hover over the hand at any time to inspect the prongs, pav&eacute; shoulders, and gemstone cut up close.
+        Pair any ring with a bracelet to preview them together on the hand. Hover over the hand to zoom in and inspect every detail.
       </p>
 
       <div class="section-label-row">
         <span class="section-label">Signature Rings</span>
-        <span class="section-count">02</span>
+        <span class="section-count">04</span>
       </div>
 
-      <div class="ring-grid">
-        <button type="button" class="ring-card" id="cardBlue" data-ring="blue" aria-pressed="false">
-          <div class="ring-card-top">
-            <span class="ring-card-sub">Oval Setting</span>
-            <span class="ring-card-pill" data-pill>Try On</span>
+      <div class="item-grid">
+        <button type="button" class="item-card" data-kind="ring" data-key="blue" data-accent="blue" aria-pressed="false">
+          <div class="item-card-top">
+            <span class="item-card-sub">Oval Setting</span>
+            <span class="item-card-pill" data-pill>Try On</span>
           </div>
-          <div class="ring-card-thumb">
+          <div class="item-card-thumb">
             <img src="./assests/ring.webp" alt="Royal Blue Sapphire oval solitaire ring" />
           </div>
-          <h2 class="ring-card-name">Royal Blue Sapphire</h2>
-          <p class="ring-card-meta">Pav&eacute; Diamond Shoulders &middot; Platinum</p>
+          <h2 class="item-card-name">Royal Blue Sapphire</h2>
+          <p class="item-card-meta">Pav&eacute; Shoulders &middot; Platinum</p>
         </button>
 
-        <button type="button" class="ring-card" id="cardRed" data-ring="red" aria-pressed="false">
-          <div class="ring-card-top">
-            <span class="ring-card-sub">Oval Setting</span>
-            <span class="ring-card-pill" data-pill>Try On</span>
+        <button type="button" class="item-card" data-kind="ring" data-key="red" data-accent="red" aria-pressed="false">
+          <div class="item-card-top">
+            <span class="item-card-sub">Oval Setting</span>
+            <span class="item-card-pill" data-pill>Try On</span>
           </div>
-          <div class="ring-card-thumb">
+          <div class="item-card-thumb">
             <img src="./assests/ring_red.webp" alt="Crimson Ruby oval solitaire ring" />
           </div>
-          <h2 class="ring-card-name">Crimson Ruby</h2>
-          <p class="ring-card-meta">Pav&eacute; Diamond Shoulders &middot; Platinum</p>
+          <h2 class="item-card-name">Crimson Ruby</h2>
+          <p class="item-card-meta">Pav&eacute; Shoulders &middot; Platinum</p>
+        </button>
+
+        <button type="button" class="item-card" data-kind="ring" data-key="crystal" data-accent="crystal" aria-pressed="false">
+          <div class="item-card-top">
+            <span class="item-card-sub">Round Cut</span>
+            <span class="item-card-pill" data-pill>Try On</span>
+          </div>
+          <div class="item-card-thumb">
+            <img src="./assests/crystal ring.png" alt="Brilliant Solitaire diamond ring" />
+          </div>
+          <h2 class="item-card-name">Brilliant Solitaire</h2>
+          <p class="item-card-meta">Six-Prong &middot; Platinum</p>
+        </button>
+
+        <button type="button" class="item-card" data-kind="ring" data-key="golden" data-accent="golden" aria-pressed="false">
+          <div class="item-card-top">
+            <span class="item-card-sub">Pear Cut</span>
+            <span class="item-card-pill" data-pill>Try On</span>
+          </div>
+          <div class="item-card-thumb">
+            <img src="./assests/crystal golden ring.png" alt="Aurelia Pear diamond and gold ring" />
+          </div>
+          <h2 class="item-card-name">Aurelia Pear</h2>
+          <p class="item-card-meta">Marquise Crown &middot; 18k Gold</p>
         </button>
       </div>
 
       <div class="section-label-row">
-        <span class="section-label">Accessories</span>
+        <span class="section-label">Bracelets</span>
+        <span class="section-count">Pair with any ring</span>
+      </div>
+
+      <div class="item-grid">
+        <button type="button" class="item-card" data-kind="bracelet" data-key="crystal-b" data-accent="crystal" aria-pressed="false">
+          <div class="item-card-top">
+            <span class="item-card-sub">Tennis Line</span>
+            <span class="item-card-pill" data-pill>Try On</span>
+          </div>
+          <div class="item-card-thumb">
+            <img src="./assests/crystal bracelet.png" alt="Multi-Cut Diamond Tennis bracelet" />
+          </div>
+          <h2 class="item-card-name">Multi-Cut Tennis</h2>
+          <p class="item-card-meta">Mixed Diamonds &middot; Platinum</p>
+        </button>
+
+        <button type="button" class="item-card" data-kind="bracelet" data-key="silver-b" data-accent="crystal" aria-pressed="false">
+          <div class="item-card-top">
+            <span class="item-card-sub">Chain Link</span>
+            <span class="item-card-pill" data-pill>Try On</span>
+          </div>
+          <div class="item-card-thumb">
+            <img src="./assests/selver bracelet.webp" alt="Pavé Link white gold bracelet" />
+          </div>
+          <h2 class="item-card-name">Pav&eacute; Link</h2>
+          <p class="item-card-meta">Interwoven &middot; White Gold</p>
+        </button>
+      </div>
+
+      <div class="section-label-row">
+        <span class="section-label">More Accessories</span>
         <span class="section-count">Atelier Preview</span>
       </div>
 
@@ -756,24 +911,6 @@
             <span class="acc-tag">Coming Soon</span>
           </button>
         </li>
-        <li class="acc-item">
-          <button type="button" class="acc-btn" data-acc="Tennis Bracelet">
-            <span class="acc-left">
-              <span class="acc-name">Tennis Bracelet.</span>
-              <span class="acc-rule"></span>
-            </span>
-            <span class="acc-tag">Coming Soon</span>
-          </button>
-        </li>
-        <li class="acc-item">
-          <button type="button" class="acc-btn" data-acc="Bridal Bands">
-            <span class="acc-left">
-              <span class="acc-name">Bridal Bands.</span>
-              <span class="acc-rule"></span>
-            </span>
-            <span class="acc-tag">Coming Soon</span>
-          </button>
-        </li>
       </ul>
     </section>
   </main>
@@ -787,38 +924,57 @@
       const handStage = document.getElementById('handStage');
       const handZoom = document.getElementById('handZoom');
       const handMotion = document.getElementById('handMotion');
-      const handBlue = document.getElementById('handBlue');
-      const handRed = document.getElementById('handRed');
       const fingerBloom = document.getElementById('fingerBloom');
+      const wristBloom = document.getElementById('wristBloom');
       const handStatusName = document.getElementById('handStatusName');
-      const clearRingBtn = document.getElementById('clearRingBtn');
-      const cardBlue = document.getElementById('cardBlue');
-      const cardRed = document.getElementById('cardRed');
+      const clearAllBtn = document.getElementById('clearAllBtn');
       const demoToast = document.getElementById('demoToast');
 
       const rmQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-      let activeRing = null; // null | 'blue' | 'red'
+      let activeRing = null;
+      let activeBracelet = null;
       let motionAnim = null;
-      let bloomAnim = null;
+      let fingerAnim = null;
+      let wristAnim = null;
 
       const RINGS = {
         blue: {
           name: 'Royal Blue Sapphire',
-          layer: handBlue,
-          card: cardBlue,
-          bloomClass: 'finger-bloom finger-bloom--blue'
+          layer: document.getElementById('handRingBlue'),
+          bloomClass: 'spark-bloom spark-bloom--finger spark-bloom--blue'
         },
         red: {
           name: 'Crimson Ruby',
-          layer: handRed,
-          card: cardRed,
-          bloomClass: 'finger-bloom finger-bloom--red'
+          layer: document.getElementById('handRingRed'),
+          bloomClass: 'spark-bloom spark-bloom--finger spark-bloom--red'
+        },
+        crystal: {
+          name: 'Brilliant Solitaire',
+          layer: document.getElementById('handRingCrystal'),
+          bloomClass: 'spark-bloom spark-bloom--finger spark-bloom--crystal'
+        },
+        golden: {
+          name: 'Aurelia Pear',
+          layer: document.getElementById('handRingGolden'),
+          bloomClass: 'spark-bloom spark-bloom--finger spark-bloom--golden'
         }
       };
 
-      function playWearAnimation(ringKey) {
-        if (rmQuery.matches || typeof handMotion.animate !== 'function') return;
+      const BRACELETS = {
+        'crystal-b': {
+          name: 'Multi-Cut Tennis',
+          layer: document.getElementById('handBraceletCrystal')
+        },
+        'silver-b': {
+          name: 'Pav\u00e9 Link',
+          layer: document.getElementById('handBraceletSilver')
+        }
+      };
 
+      const cards = Array.from(document.querySelectorAll('.item-card'));
+
+      function playMotionSettle() {
+        if (rmQuery.matches || typeof handMotion.animate !== 'function') return;
         if (motionAnim) motionAnim.cancel();
         motionAnim = handMotion.animate(
           [
@@ -830,45 +986,85 @@
             easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
           }
         );
-
-        if (ringKey) {
-          fingerBloom.className = RINGS[ringKey].bloomClass;
-          if (bloomAnim) bloomAnim.cancel();
-          bloomAnim = fingerBloom.animate(
-            [
-              { opacity: 0.85, transform: 'translate(-50%, -50%) scale(0.25)' },
-              { opacity: 0, transform: 'translate(-50%, -50%) scale(1.9)' }
-            ],
-            {
-              duration: 640,
-              easing: 'cubic-bezier(0.16, 1, 0.3, 1)'
-            }
-          );
-        }
       }
 
-      function selectRing(ringKey) {
-        const next = activeRing === ringKey ? null : ringKey;
-        activeRing = next;
+      function playFingerBloom(ringKey) {
+        if (!ringKey || rmQuery.matches || typeof fingerBloom.animate !== 'function') return;
+        fingerBloom.className = RINGS[ringKey].bloomClass;
+        if (fingerAnim) fingerAnim.cancel();
+        fingerAnim = fingerBloom.animate(
+          [
+            { opacity: 0.85, transform: 'translate(-50%, -50%) scale(0.25)' },
+            { opacity: 0, transform: 'translate(-50%, -50%) scale(1.9)' }
+          ],
+          {
+            duration: 640,
+            easing: 'cubic-bezier(0.16, 1, 0.3, 1)'
+          }
+        );
+      }
 
-        Object.keys(RINGS).forEach((key) => {
-          const item = RINGS[key];
-          const isOn = key === activeRing;
-          item.layer.classList.toggle('is-worn', isOn);
-          item.card.classList.toggle('is-active', isOn);
-          item.card.setAttribute('aria-pressed', String(isOn));
-          item.card.querySelector('[data-pill]').textContent = isOn ? 'Worn' : 'Try On';
+      function playWristBloom() {
+        if (rmQuery.matches || typeof wristBloom.animate !== 'function') return;
+        if (wristAnim) wristAnim.cancel();
+        wristAnim = wristBloom.animate(
+          [
+            { opacity: 0.85, transform: 'translate(-50%, -50%) scale(0.25)' },
+            { opacity: 0, transform: 'translate(-50%, -50%) scale(1.85)' }
+          ],
+          {
+            duration: 640,
+            easing: 'cubic-bezier(0.16, 1, 0.3, 1)'
+          }
+        );
+      }
+
+      function syncUI() {
+        Object.keys(RINGS).forEach((k) => {
+          RINGS[k].layer.classList.toggle('is-worn', k === activeRing);
+        });
+        Object.keys(BRACELETS).forEach((k) => {
+          BRACELETS[k].layer.classList.toggle('is-worn', k === activeBracelet);
         });
 
-        handStatusName.textContent = activeRing ? RINGS[activeRing].name : 'Bare Hand';
-        clearRingBtn.hidden = !activeRing;
-        playWearAnimation(activeRing);
+        cards.forEach((card) => {
+          const isRing = card.dataset.kind === 'ring';
+          const isOn = isRing ? card.dataset.key === activeRing : card.dataset.key === activeBracelet;
+          card.classList.toggle('is-active', isOn);
+          card.setAttribute('aria-pressed', String(isOn));
+          card.querySelector('[data-pill]').textContent = isOn ? 'Worn' : 'Try On';
+        });
+
+        const parts = [];
+        if (activeRing) parts.push(RINGS[activeRing].name);
+        if (activeBracelet) parts.push(BRACELETS[activeBracelet].name);
+        handStatusName.textContent = parts.length ? parts.join(' + ') : 'Bare Hand';
+        clearAllBtn.hidden = parts.length === 0;
       }
 
-      cardBlue.addEventListener('click', () => selectRing('blue'));
-      cardRed.addEventListener('click', () => selectRing('red'));
-      clearRingBtn.addEventListener('click', () => {
-        if (activeRing) selectRing(activeRing);
+      cards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const { kind, key } = card.dataset;
+          if (kind === 'ring') {
+            activeRing = activeRing === key ? null : key;
+            syncUI();
+            playMotionSettle();
+            if (activeRing) playFingerBloom(activeRing);
+          } else {
+            activeBracelet = activeBracelet === key ? null : key;
+            syncUI();
+            playMotionSettle();
+            if (activeBracelet) playWristBloom();
+          }
+        });
+      });
+
+      clearAllBtn.addEventListener('click', () => {
+        if (!activeRing && !activeBracelet) return;
+        activeRing = null;
+        activeBracelet = null;
+        syncUI();
+        playMotionSettle();
       });
 
       // Hover zoom tracking pointer over hand stage
@@ -896,7 +1092,7 @@
         handZoom.style.transformOrigin = '50% 45%';
       });
 
-      // Accessories & placeholder nav feedback
+      // Placeholder feedback for upcoming accessories
       let toastTimer = 0;
       function showToast(msg) {
         demoToast.textContent = msg;
