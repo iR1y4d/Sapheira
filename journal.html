@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..900&display=block" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js');</script>
   <style>
     :root {
       --dark: #020610;
@@ -19,11 +20,21 @@
       --bg-2: #f5f7fc;
       --ink: #070d1c;
       --muted: #4d5568;
+      --grey: #b9c0cf;
       --ghost: #c7d0e2;
       --accent: #1e3a8a;
       --accent-ink: #ffffff;
       --gold: #b89b5e;
+      --card-bg: #00030e;
       --gutter: clamp(16px, 2.4vw, 32px);
+
+      --u: min(100vw / 1440, 100svh / 956);
+    }
+
+    @media (max-width: 820px) {
+      :root {
+        --u: calc(100vw / 390);
+      }
     }
 
     *, *::before, *::after {
@@ -33,7 +44,7 @@
     }
 
     html, body {
-      height: 100%;
+      min-height: 100%;
     }
 
     body {
@@ -68,7 +79,7 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      z-index: 20;
+      z-index: 40;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -168,7 +179,7 @@
         linear-gradient(180deg, var(--bg) 0%, var(--light) 48%, var(--bg-2) 100%);
     }
 
-    /* Marquees sit BEHIND the figure */
+    /* Hero Marquees sit BEHIND the figure */
     .marquees {
       position: absolute;
       left: 0;
@@ -321,7 +332,152 @@
       letter-spacing: 0.04em;
     }
 
-    /* Responsive Mobile */
+    /* === ADDED EDITORIAL & CLOSING SECTIONS === */
+    html.js .anim-hide {
+      opacity: 0;
+    }
+
+    .sec-block {
+      position: relative;
+      padding: calc(16 * var(--u)) 0 0;
+    }
+
+    .sec-block--closing {
+      padding: calc(16 * var(--u)) 0;
+    }
+
+    .panel {
+      position: relative;
+      margin: 0 calc(16 * var(--u));
+      min-height: calc(740 * var(--u));
+      border-radius: calc(36 * var(--u));
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .panel--dark {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .panel--light {
+      background: var(--light);
+      color: var(--ink);
+    }
+
+    .ed-frame {
+      width: 100%;
+      max-width: calc(1220 * var(--u));
+      padding: calc(64 * var(--u)) calc(48 * var(--u));
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: calc(68 * var(--u));
+      align-items: center;
+    }
+
+    .ed-photo {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      max-height: calc(600 * var(--u));
+      border-radius: calc(24 * var(--u));
+      overflow: hidden;
+      background: linear-gradient(180deg, #070d1c 0%, #1e3a8a 100%);
+      opacity: 0;
+    }
+
+    .ed-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ed-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .ed-eyebrow {
+      font-size: calc(12 * var(--u));
+      text-transform: uppercase;
+      letter-spacing: 0.36em;
+      margin-bottom: calc(18 * var(--u));
+      color: var(--gold);
+    }
+
+    .panel--light .ed-eyebrow {
+      color: var(--accent);
+    }
+
+    .ed-title {
+      font-size: calc(46 * var(--u));
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      margin-bottom: calc(22 * var(--u));
+    }
+
+    .ed-text {
+      font-size: calc(18 * var(--u));
+      line-height: 1.72;
+      color: var(--grey);
+      max-width: calc(500 * var(--u));
+    }
+
+    .panel--light .ed-text {
+      color: var(--muted);
+    }
+
+    /* Section 4: Single Closing Sentence */
+    .panel--closing {
+      min-height: calc(620 * var(--u));
+      padding: calc(80 * var(--u)) calc(48 * var(--u));
+      text-align: center;
+    }
+
+    .closing-quote {
+      max-width: calc(920 * var(--u));
+      font-size: clamp(26px, 3.1vw, 48px);
+      font-weight: 400;
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      color: #fff;
+    }
+
+    .quote-char {
+      display: inline;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+
+    .quote-char.is-typed {
+      opacity: 1;
+    }
+
+    .quote-caret {
+      display: inline-block;
+      width: 2px;
+      height: 0.9em;
+      background: var(--gold);
+      margin-left: 4px;
+      vertical-align: -0.08em;
+      opacity: 0;
+      animation: blinkCaret 0.8s steps(2, start) infinite;
+    }
+
+    .quote-caret.is-active {
+      opacity: 1;
+    }
+
+    @keyframes blinkCaret {
+      to { opacity: 0; }
+    }
+
+    /* Responsive Mobile (< 821px) */
     @media (max-width: 820px) {
       .nav {
         height: auto;
@@ -380,6 +536,46 @@
         color: var(--ink);
         white-space: nowrap;
       }
+
+      .panel {
+        margin: 0 calc(8 * var(--u));
+        min-height: auto;
+        border-radius: calc(24 * var(--u));
+      }
+
+      .ed-frame {
+        grid-template-columns: 1fr;
+        padding: calc(28 * var(--u)) calc(20 * var(--u));
+        gap: calc(24 * var(--u));
+      }
+
+      .ed-frame--reverse .ed-photo {
+        order: -1;
+      }
+
+      .ed-photo {
+        max-height: calc(360 * var(--u));
+        border-radius: calc(18 * var(--u));
+      }
+
+      .ed-eyebrow {
+        font-size: calc(10 * var(--u));
+        margin-bottom: calc(10 * var(--u));
+      }
+
+      .ed-title {
+        font-size: calc(30 * var(--u));
+        margin-bottom: calc(12 * var(--u));
+      }
+
+      .ed-text {
+        font-size: calc(14.5 * var(--u));
+      }
+
+      .panel--closing {
+        min-height: calc(420 * var(--u));
+        padding: calc(48 * var(--u)) calc(24 * var(--u));
+      }
     }
 
     @media (hover: none) {
@@ -391,6 +587,14 @@
     @media (prefers-reduced-motion: reduce) {
       .row {
         animation-duration: 120s;
+      }
+      html.js .anim-hide,
+      .ed-photo,
+      .quote-char {
+        opacity: 1 !important;
+      }
+      .quote-caret {
+        display: none !important;
       }
     }
   </style>
@@ -458,10 +662,54 @@
   </div>
   <div class="cursor" id="cursor"></div>
 
+  <!-- Section 2: One Image Left + Care & Styling Paragraph Right -->
+  <section class="sec-block js-ed-sec" id="secCare" aria-label="Care and styling advice">
+    <div class="panel panel--dark">
+      <div class="ed-frame">
+        <div class="ed-photo js-ed-photo">
+          <img src="./assests/center-image.png" alt="Sapheira sapphire ring care and styling" />
+        </div>
+        <div class="ed-copy anim-hide js-ed-copy">
+          <span class="ed-eyebrow">Care &amp; Styling</span>
+          <h2 class="ed-title">Preserving Quiet Brilliance</h2>
+          <p class="ed-text">
+            Put your jewellery on last, after fragrance and skincare have settled, so natural stones retain their full light. Pair warm gold softly with crystal or platinum—let one signature ring lead the hand while a fine bracelet echoes its glow, and gently rinse with warm water to keep every facet bright.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Paragraph Left + One Image Right -->
+  <section class="sec-block js-ed-sec" id="secStyling" aria-label="Choosing the right ring">
+    <div class="panel panel--light">
+      <div class="ed-frame ed-frame--reverse">
+        <div class="ed-copy anim-hide js-ed-copy">
+          <span class="ed-eyebrow">Choosing the Ring</span>
+          <h2 class="ed-title">Proportion &amp; Presence</h2>
+          <p class="ed-text">
+            Choose a silhouette that follows the line of your hand—an oval cut naturally elongates the fingers, while a delicate pav&eacute; band adds subtle radiance without overpowering everyday wear. Look for crisp light return and balanced prongs, and store each piece separately so nothing ever dims its surface.
+          </p>
+        </div>
+        <div class="ed-photo js-ed-photo">
+          <img src="./assests/lt-image.jpg" alt="Choosing proportions for rings and crystal pieces" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Single Sentence Written on Scroll -->
+  <section class="sec-block sec-block--closing" id="secClosing" aria-label="Closing thought">
+    <div class="panel panel--dark panel--closing">
+      <p class="closing-quote" id="closingQuote" data-text="“And when all is said and done, beneath every flaw and every change, you are beautiful in your own way.”"></p>
+    </div>
+  </section>
+
   <script>
     (function () {
       'use strict';
 
+      // === 1. HERO HOVER-REVEAL CANVAS (from journalPagePrompt.md) ===
       const BACK_URL =
         './assests/cool-woman.png';
 
@@ -511,7 +759,7 @@
       let H = 0;
       let dpr = 1;
 
-      function resize() {
+      function resizeCanvas() {
         const r = figure.getBoundingClientRect();
         dpr = Math.min(window.devicePixelRatio || 1, 2);
         W = r.width;
@@ -526,10 +774,7 @@
         buf.height = ch;
       }
 
-      window.addEventListener('resize', resize);
-      resize();
-
-      const LIFE = 1100;
+      const LIFE = 2600;
       const stamps = [];
       let last = null;
       let lastMove = performance.now();
@@ -546,7 +791,7 @@
           lobes.push({
             dx: Math.cos(ang) * dist,
             dy: Math.sin(ang) * dist,
-            r: base * (0.45 + Math.random() * 1.5)
+            r: base * (0.45 + Math.random() * 2.5)
           });
         }
         stamps.push({ x, y, t: now, lobes });
@@ -617,7 +862,7 @@
         c.drawImage(img, dx, dy, dw, dh);
       }
 
-      function render(now) {
+      function renderHeroCanvas(now) {
         if (coarse) autoWander(now);
 
         while (stamps.length && now - stamps[0].t >= LIFE) {
@@ -663,11 +908,179 @@
             ctx.drawImage(buf, 0, 0);
           }
         }
-
-        requestAnimationFrame(render);
       }
 
-      requestAnimationFrame(render);
+      // === 2. EDITORIAL SECTIONS 2, 3 & CLOSING TYPEWRITER SECTION 4 ===
+      const rmQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      function getUnit() {
+        if (window.innerWidth <= 820) return window.innerWidth / 390;
+        return Math.min(window.innerWidth / 1440, window.innerHeight / 956);
+      }
+
+      function fadeIn(el, duration = 520, easing = 'cubic-bezier(0.25, 0.6, 0.3, 1)') {
+        return el.animate(
+          [
+            { opacity: 0, transform: 'translateY(18px)' },
+            { opacity: 1, transform: 'translateY(0)' }
+          ],
+          { duration, easing, fill: 'forwards' }
+        );
+      }
+
+      function cubicBezierVal(p1x, p1y, p2x, p2y, t) {
+        let u = t;
+        for (let i = 0; i < 6; i++) {
+          const x = 3 * (1 - u) * (1 - u) * u * p1x + 3 * (1 - u) * u * u * p2x + u * u * u - t;
+          const dx = 3 * (1 - u) * (1 - u) * p1x + 6 * (1 - u) * u * (p2x - p1x) + 3 * u * u * (1 - p2x);
+          if (Math.abs(dx) < 1e-5) break;
+          u -= x / dx;
+          u = Math.max(0, Math.min(1, u));
+        }
+        return 3 * (1 - u) * (1 - u) * u * p1y + 3 * (1 - u) * u * u * p2y + u * u * u;
+      }
+
+      function stripReveal(el, duration, pitchU, phaseU, curvePts) {
+        return new Promise((resolve) => {
+          const u = getUnit();
+          const P = Math.max(8, pitchU * u);
+          const phase = phaseU * u;
+          const start = performance.now();
+          el.style.opacity = '1';
+
+          function frame(now) {
+            const t = Math.min(1, (now - start) / duration);
+            const f = cubicBezierVal(curvePts[0], curvePts[1], curvePts[2], curvePts[3], t);
+            const a = Math.max(0.6, f * P);
+            const maskStr = `repeating-linear-gradient(180deg, #000 0px, #000 ${a}px, transparent ${a}px, transparent ${P}px)`;
+            el.style.webkitMaskImage = maskStr;
+            el.style.maskImage = maskStr;
+            el.style.webkitMaskPositionY = `${phase % P}px`;
+            el.style.maskPositionY = `${phase % P}px`;
+            if (t < 1) {
+              requestAnimationFrame(frame);
+            } else {
+              el.style.webkitMaskImage = 'none';
+              el.style.maskImage = 'none';
+              resolve();
+            }
+          }
+          requestAnimationFrame(frame);
+        });
+      }
+
+      // Prepare Section 4 closing quote character spans for write-on-scroll
+      const closingSec = document.getElementById('secClosing');
+      const closingQuote = document.getElementById('closingQuote');
+      const quoteText = closingQuote.dataset.text || '';
+      const quoteChars = [];
+      for (const ch of quoteText) {
+        const sp = document.createElement('span');
+        sp.className = 'quote-char';
+        sp.textContent = ch;
+        closingQuote.appendChild(sp);
+        quoteChars.push(sp);
+      }
+      const quoteCaret = document.createElement('span');
+      quoteCaret.className = 'quote-caret';
+      closingQuote.appendChild(quoteCaret);
+
+      let quoteTriggered = false;
+      function typeClosingQuote() {
+        if (quoteTriggered) return;
+        quoteTriggered = true;
+        if (rmQuery.matches) {
+          quoteChars.forEach((sp) => sp.classList.add('is-typed'));
+          return;
+        }
+        quoteCaret.classList.add('is-active');
+        const charDelay = 26;
+        quoteChars.forEach((sp, idx) => {
+          setTimeout(() => {
+            sp.classList.add('is-typed');
+          }, idx * charDelay);
+        });
+        setTimeout(() => {
+          quoteCaret.classList.remove('is-active');
+        }, quoteChars.length * charDelay + 600);
+      }
+
+      // Smooth wheel scroll (from aboutPagePrompt.md)
+      let targetScroll = window.scrollY;
+      let currentScroll = window.scrollY;
+      let wheelActive = false;
+      let lastWheelTs = 0;
+
+      function wheelLoop(now) {
+        const dt = Math.min(64, now - lastWheelTs || 16.67);
+        lastWheelTs = now;
+        const alpha = 1 - Math.pow(0.9, dt / 16.67);
+        currentScroll += (targetScroll - currentScroll) * alpha;
+        window.scrollTo(0, currentScroll);
+        if (Math.abs(targetScroll - currentScroll) > 0.5) {
+          requestAnimationFrame(wheelLoop);
+        } else {
+          window.scrollTo(0, targetScroll);
+          wheelActive = false;
+        }
+      }
+
+      window.addEventListener('wheel', (e) => {
+        if (e.ctrlKey || rmQuery.matches) return;
+        e.preventDefault();
+        let dy = e.deltaY;
+        if (e.deltaMode === 1) dy *= 40;
+        else if (e.deltaMode === 2) dy *= window.innerHeight;
+        const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        if (!wheelActive) currentScroll = window.scrollY;
+        targetScroll = Math.max(0, Math.min(maxY, (wheelActive ? targetScroll : currentScroll) + dy));
+        if (!wheelActive) {
+          wheelActive = true;
+          lastWheelTs = performance.now();
+          requestAnimationFrame(wheelLoop);
+        }
+      }, { passive: false });
+
+      const edSecs = Array.from(document.querySelectorAll('.js-ed-sec')).map((sec) => ({
+        el: sec,
+        photo: sec.querySelector('.js-ed-photo'),
+        copy: sec.querySelector('.js-ed-copy'),
+        triggered: false
+      }));
+
+      function tickAll(now) {
+        renderHeroCanvas(now);
+
+        const vh = window.innerHeight;
+
+        edSecs.forEach((item) => {
+          if (item.triggered) return;
+          const rect = item.el.getBoundingClientRect();
+          if (rect.top < vh * 0.72 && rect.bottom > vh * 0.18) {
+            item.triggered = true;
+            if (rmQuery.matches) {
+              item.photo.style.opacity = '1';
+              item.copy.style.opacity = '1';
+            } else {
+              stripReveal(item.photo, 520, 40, 0, [0.3, 0, 0.2, 1]);
+              fadeIn(item.copy, 560, 'cubic-bezier(0.25, 0.6, 0.3, 1)');
+            }
+          }
+        });
+
+        if (!quoteTriggered) {
+          const cRect = closingSec.getBoundingClientRect();
+          if (cRect.top < vh * 0.75 && cRect.bottom > vh * 0.2) {
+            typeClosingQuote();
+          }
+        }
+
+        requestAnimationFrame(tickAll);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+      requestAnimationFrame(tickAll);
 
       document.querySelectorAll('a[href="#"]').forEach((a) => {
         a.addEventListener('click', (e) => e.preventDefault());
