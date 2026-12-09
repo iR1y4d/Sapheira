@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Sapheira — Journal</title>
+  <meta name="description" content="Sapheira Journal — Move your cursor to reveal." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%232f5bd6' d='M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z'/%3E%3C/svg%3E" />
+  <link rel="preload" as="image" href="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261103_152350_4fd91a2b-94c2-4b86-834f-3b7f9a716d5b.png" />
+  <link rel="preload" as="image" href="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261103_152354_98c21034-6558-4210-a810-8232cf9d2557.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..900&display=block" rel="stylesheet" />
+  <style>
+    :root {
+      --dark: #020610;
+      --light: #e9edf5;
+      --bg: #dce4f2;
+      --bg-2: #f5f7fc;
+      --ink: #070d1c;
+      --muted: #4d5568;
+      --ghost: #c7d0e2;
+      --accent: #1e3a8a;
+      --accent-ink: #ffffff;
+      --gold: #b89b5e;
+      --gutter: clamp(16px, 2.4vw, 32px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      background: var(--dark);
+      color: var(--ink);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 400;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Existing Site Fixed Nav — matching about.html & gemstones.html */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 82px;
+      background: rgba(2, 6, 16, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 46px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.4em;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #fff;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .nav-logo svg {
+      width: 0.85em;
+      height: 0.85em;
+      fill: #fff;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 54px;
+      font-size: 19px;
+      letter-spacing: 0.02em;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .nav-links a {
+      opacity: 0.72;
+      transition: opacity 0.25s ease;
+    }
+
+    .nav-links a.active,
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      opacity: 1;
+    }
+
+    .nav-icons {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.25s ease;
+    }
+
+    .nav-icon-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-icon-btn svg {
+      width: 46%;
+      height: 46%;
+      stroke: #fff;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Stage wrapper matching about.html rounded bezel */
+    .stage-wrap {
+      height: 100vh;
+      height: 100svh;
+      padding: 96px 16px 16px;
+      background: var(--dark);
+    }
+
+    /* Hero Canvas Stage */
+    .hero {
+      position: relative;
+      height: 100%;
+      min-height: 520px;
+      border-radius: 28px;
+      overflow: hidden;
+      touch-action: pan-y;
+      cursor: none;
+      background:
+        radial-gradient(60% 55% at 50% 45%, #ffffff 0%, rgba(255, 255, 255, 0) 70%),
+        linear-gradient(180deg, var(--bg) 0%, var(--light) 48%, var(--bg-2) 100%);
+    }
+
+    /* Marquees sit BEHIND the figure */
+    .marquees {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      transform: translateY(-58%);
+      z-index: 1;
+      pointer-events: none;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(4px, 1.2vw, 18px);
+    }
+
+    .row {
+      display: flex;
+      width: max-content;
+      white-space: nowrap;
+      will-change: transform;
+    }
+
+    .row span {
+      font-size: clamp(54px, 9.6vw, 168px);
+      line-height: 1;
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
+      padding-right: 0.3em;
+    }
+
+    .row.ghost span {
+      color: var(--ghost);
+      font-weight: 400;
+    }
+
+    .row.solid span {
+      color: var(--ink);
+      font-weight: 900;
+    }
+
+    .row.ghost {
+      animation: slideL 38s linear infinite;
+    }
+
+    .row.solid {
+      animation: slideR 32s linear infinite;
+    }
+
+    @keyframes slideL {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    @keyframes slideR {
+      from { transform: translateX(-50%); }
+      to { transform: translateX(0); }
+    }
+
+    /* Figure & Canvas */
+    .figure {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      z-index: 2;
+      height: min(94%, 133vw);
+      aspect-ratio: 3 / 4;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .figure img,
+    .figure canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center bottom;
+      display: block;
+    }
+
+    .figure img {
+      opacity: 0;
+    }
+
+    .figure canvas {
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .figure canvas.ready {
+      opacity: 1;
+    }
+
+    /* Custom Cursor (plain solid dot, no glow or ring) */
+    .cursor {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 30;
+      pointer-events: none;
+      width: 14px;
+      height: 14px;
+      margin: -7px 0 0 -7px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0;
+      transition: opacity 0.25s, width 0.2s, height 0.2s;
+    }
+
+    .stage-wrap:hover ~ .cursor,
+    .cursor.on {
+      opacity: 1;
+    }
+
+    /* Hint + Tag */
+    .hint {
+      position: absolute;
+      left: var(--gutter);
+      bottom: var(--gutter);
+      z-index: 3;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .hint i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .tag {
+      position: absolute;
+      right: var(--gutter);
+      bottom: var(--gutter);
+      z-index: 3;
+      font-size: 12px;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(7, 13, 28, 0.1);
+      padding: 8px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Responsive Mobile */
+    @media (max-width: 820px) {
+      .nav {
+        height: auto;
+        padding: 14px 20px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .nav-logo {
+        font-size: 22px;
+      }
+
+      .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 18px;
+        font-size: 13px;
+        padding-top: 6px;
+      }
+
+      .nav-icon-btn {
+        width: 32px;
+        height: 32px;
+      }
+
+      .stage-wrap {
+        padding: 102px 8px 10px;
+      }
+
+      .hero {
+        border-radius: 22px;
+        cursor: auto;
+      }
+
+      .marquees {
+        transform: translateY(-62%);
+      }
+
+      .figure {
+        height: auto;
+        width: min(160vw, 64svh);
+      }
+
+      .tag {
+        display: none;
+      }
+
+      .hint {
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 18px;
+        background: rgba(255, 255, 255, 0.78);
+        padding: 8px 14px;
+        border-radius: 999px;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+    }
+
+    @media (hover: none) {
+      .cursor {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .row {
+        animation-duration: 120s;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand nav-logo" href="index.html" aria-label="Sapheira Home">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 1l3 5-3 5-3-5zM12 13l3 5-3 5-3-5zM1 12l5-3 5 3-5 3zM13 12l5-3 5 3-5 3z" />
+      </svg>
+      <span>Sapheira</span>
+    </a>
+    <nav class="links nav-links" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="gemstones.html">Gemstones</a>
+      <a href="journal.html" class="active">Journal</a>
+      <a href="about.html">About</a>
+      <a href="#">Care</a>
+    </nav>
+    <div class="nav-icons">
+      <button type="button" class="nav-icon-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="16" y1="16" x2="20" y2="20" />
+        </svg>
+      </button>
+      <button type="button" class="nav-icon-btn" aria-label="Account">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M5 20a7 7 0 0 1 14 0" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="stage-wrap">
+    <section class="hero" id="hero" aria-label="Hover to reveal the Sapheira editorial look">
+      <div class="marquees" aria-hidden="true">
+        <div class="row ghost">
+          <span>Sapheira Journal</span>
+          <span>Sapheira Journal</span>
+          <span>Sapheira Journal</span>
+          <span>Sapheira Journal</span>
+        </div>
+        <div class="row solid">
+          <span>Rare Blue Timeless Form</span>
+          <span>Rare Blue Timeless Form</span>
+          <span>Rare Blue Timeless Form</span>
+          <span>Rare Blue Timeless Form</span>
+        </div>
+      </div>
+
+      <div class="figure" id="figure">
+        <img
+          id="front"
+          alt="Editorial portrait before look reveal"
+          src="./assests/normal-woman.png"
+        />
+        <canvas id="reveal" aria-hidden="true"></canvas>
+      </div>
+
+      <p class="hint"><i></i><span id="hintText">Move your cursor to reveal</span></p>
+      <span class="tag">Sapheira Journal &middot; Edition I</span>
+    </section>
+  </div>
+  <div class="cursor" id="cursor"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const BACK_URL =
+        './assests/cool-woman.png';
+
+      const hero = document.getElementById('hero');
+      const figure = document.getElementById('figure');
+      const front = document.getElementById('front');
+      const canvas = document.getElementById('reveal');
+      const ctx = canvas.getContext('2d');
+      const cursor = document.getElementById('cursor');
+      const hintText = document.getElementById('hintText');
+
+      const mask = document.createElement('canvas');
+      const mctx = mask.getContext('2d');
+      const buf = document.createElement('canvas');
+      const bctx = buf.getContext('2d');
+
+      const touchMQ = window.matchMedia('(hover: none), (pointer: coarse)');
+      let coarse = false;
+      function syncTouch() {
+        coarse = touchMQ.matches;
+        hintText.textContent = coarse ? 'Drag to reveal' : 'Move your cursor to reveal';
+      }
+      syncTouch();
+      touchMQ.addEventListener('change', syncTouch);
+
+      let frontReady = false;
+      let backReady = false;
+
+      const back = new Image();
+      back.onload = () => {
+        backReady = true;
+      };
+      back.src = BACK_URL;
+
+      function markFrontReady() {
+        frontReady = true;
+        canvas.classList.add('ready');
+      }
+
+      if (front.complete && front.naturalWidth) {
+        markFrontReady();
+      } else {
+        front.addEventListener('load', markFrontReady, { once: true });
+      }
+
+      let W = 0;
+      let H = 0;
+      let dpr = 1;
+
+      function resize() {
+        const r = figure.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = r.width;
+        H = r.height;
+        const cw = Math.max(1, Math.round(W * dpr));
+        const ch = Math.max(1, Math.round(H * dpr));
+        canvas.width = cw;
+        canvas.height = ch;
+        mask.width = cw;
+        mask.height = ch;
+        buf.width = cw;
+        buf.height = ch;
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+
+      const LIFE = 1100;
+      const stamps = [];
+      let last = null;
+      let lastMove = performance.now();
+      let autoT = 0;
+      let lastAutoPt = null;
+
+      function addStamp(x, y, now) {
+        const base = Math.max(W, 260) * (coarse ? 0.15 : 0.12);
+        const n = 3 + Math.floor(Math.random() * 3);
+        const lobes = [];
+        for (let i = 0; i < n; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const dist = Math.random() * base * 0.45;
+          lobes.push({
+            dx: Math.cos(ang) * dist,
+            dy: Math.sin(ang) * dist,
+            r: base * (0.45 + Math.random() * 1.5)
+          });
+        }
+        stamps.push({ x, y, t: now, lobes });
+      }
+
+      function pointerTo(clientX, clientY, now) {
+        const r = figure.getBoundingClientRect();
+        const x = clientX - r.left;
+        const y = clientY - r.top;
+
+        if (last) {
+          const dx = x - last.x;
+          const dy = y - last.y;
+          const dist = Math.hypot(dx, dy);
+          const step = Math.max(W, 260) * 0.04;
+          const count = Math.min(40, Math.floor(dist / step));
+          for (let i = 1; i <= count; i++) {
+            const p = i / (count + 1);
+            addStamp(last.x + dx * p, last.y + dy * p, now);
+          }
+        }
+
+        addStamp(x, y, now);
+        last = { x, y };
+        lastMove = now;
+      }
+
+      hero.addEventListener('pointermove', (e) => {
+        const now = performance.now();
+        pointerTo(e.clientX, e.clientY, now);
+        if (!coarse) {
+          cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+          cursor.classList.add('on');
+        }
+      });
+
+      hero.addEventListener('pointerleave', () => {
+        last = null;
+        cursor.classList.remove('on');
+      });
+
+      hero.addEventListener('pointerdown', (e) => {
+        pointerTo(e.clientX, e.clientY, performance.now());
+      });
+
+      function autoWander(now) {
+        if (now - lastMove < 2500 || !W || !H) return;
+        autoT += 0.016;
+        const x = W * (0.5 + Math.sin(autoT * 1.3) * 0.28);
+        const y = H * (0.32 + Math.sin(autoT * 0.9 + 1) * 0.22);
+        if (!lastAutoPt || Math.hypot(x - lastAutoPt.x, y - lastAutoPt.y) > W * 0.02) {
+          addStamp(x, y, now);
+          lastAutoPt = { x, y };
+        }
+      }
+
+      function drawCover(c, img) {
+        const cw = c.canvas.width;
+        const ch = c.canvas.height;
+        const iw = img.naturalWidth || img.width;
+        const ih = img.naturalHeight || img.height;
+        if (!iw || !ih || !cw || !ch) return;
+        const scale = Math.max(cw / iw, ch / ih);
+        const dw = iw * scale;
+        const dh = ih * scale;
+        const dx = (cw - dw) * 0.5;
+        const dy = ch - dh;
+        c.drawImage(img, dx, dy, dw, dh);
+      }
+
+      function render(now) {
+        if (coarse) autoWander(now);
+
+        while (stamps.length && now - stamps[0].t >= LIFE) {
+          stamps.shift();
+        }
+
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        if (frontReady) {
+          drawCover(ctx, front);
+        }
+
+        if (stamps.length) {
+          mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          mctx.clearRect(0, 0, W, H);
+          mctx.fillStyle = '#000';
+          for (let i = 0; i < stamps.length; i++) {
+            const s = stamps[i];
+            const k = 1 - (now - s.t) / LIFE;
+            const scale = k < 0.75 ? k / 0.75 : 1;
+            const rScale = Math.pow(scale, 0.8);
+            for (let j = 0; j < s.lobes.length; j++) {
+              const l = s.lobes[j];
+              mctx.beginPath();
+              mctx.arc(s.x + l.dx * scale, s.y + l.dy * scale, l.r * rScale, 0, Math.PI * 2);
+              mctx.fill();
+            }
+          }
+
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.drawImage(mask, 0, 0);
+          ctx.globalCompositeOperation = 'source-over';
+
+          if (backReady) {
+            bctx.setTransform(1, 0, 0, 1, 0, 0);
+            bctx.globalCompositeOperation = 'source-over';
+            bctx.clearRect(0, 0, buf.width, buf.height);
+            bctx.drawImage(mask, 0, 0);
+            bctx.globalCompositeOperation = 'source-in';
+            drawCover(bctx, back);
+            ctx.drawImage(buf, 0, 0);
+          }
+        }
+
+        requestAnimationFrame(render);
+      }
+
+      requestAnimationFrame(render);
+
+      document.querySelectorAll('a[href="#"]').forEach((a) => {
+        a.addEventListener('click', (e) => e.preventDefault());
+      });
+    })();
+  </script>
+</body>
+</html>
