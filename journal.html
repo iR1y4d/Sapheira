@@ -161,8 +161,10 @@
     .stage-wrap {
       height: 100vh;
       height: 100svh;
-      padding: 96px 16px 16px;
+      /* padding: 96px 16px 16px; */
       background: var(--dark);
+            margin: 0 calc(16 * var(--u));
+
     }
 
     /* Hero Canvas Stage */
@@ -170,7 +172,9 @@
       position: relative;
       height: 100%;
       min-height: 520px;
-      border-radius: 28px;
+      /* border-radius: 0 0 0 28px; */
+      border-radius: 0 0 28px 28px;
+
       overflow: hidden;
       touch-action: pan-y;
       cursor: none;
