@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sapheira — Gemstones &amp; Virtual Try-On</title>
+  <title>Sapheira — Gemstones Collection</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%232f5bd6' d='M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,13 +12,16 @@
     :root {
       --dark: #020610;
       --light: #e9edf5;
+      --bg: #dce4f2;
+      --bg-2: #f5f7fc;
       --ink: #070d1c;
+      --muted: #4d5568;
       --accent: #1e3a8a;
       --ruby: #991b33;
-      --grey: #b9c0cf;
       --gold: #b89b5e;
       --card-bg: #00030e;
-      --body-copy: #4d5568;
+      --surface: rgba(255, 255, 255, 0.84);
+      --border-light: rgba(7, 13, 28, 0.1);
     }
 
     *, *::before, *::after {
@@ -29,8 +32,9 @@
 
     html, body {
       min-height: 100%;
-      background: var(--dark);
-      color: #fff;
+      background: linear-gradient(180deg, var(--bg) 0%, var(--light) 45%, var(--bg-2) 100%);
+      background-attachment: fixed;
+      color: var(--ink);
       font-family: 'Playfair Display', Georgia, serif;
       font-weight: 400;
       -webkit-font-smoothing: antialiased;
@@ -50,7 +54,11 @@
       text-decoration: none;
     }
 
-    /* Fixed Nav — matching index.html */
+    input {
+      font-family: inherit;
+    }
+
+    /* Fixed Nav — consistent across all Sapheira pages */
     .nav {
       position: sticky;
       top: 0;
@@ -61,7 +69,7 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      z-index: 20;
+      z-index: 30;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -139,126 +147,443 @@
       stroke-linejoin: round;
     }
 
-    /* Main Split Showcase */
-    .atelier {
-      max-width: 1440px;
+    /* Main Container */
+    .page-wrap {
+      max-width: 1380px;
       margin: 0 auto;
-      padding: 24px 46px 40px;
-      display: grid;
-      grid-template-columns: minmax(340px, 0.9fr) minmax(380px, 1.1fr);
-      gap: 42px;
-      align-items: start;
+      padding: 42px 46px 96px;
     }
 
-    /* Left: Sticky Bare Hand Stage */
-    .hand-stage {
-      position: sticky;
-      top: 106px;
-      background: var(--light);
-      color: var(--ink);
-      border-radius: 24px;
-      overflow: hidden;
-      height: calc(100vh - 134px);
-      min-height: 580px;
-      max-height: 820px;
+    /* Header & Always-Visible Total Pill */
+    .collection-head {
       display: flex;
       align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.38em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .page-title {
+      font-size: clamp(34px, 4vw, 54px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .page-subtitle {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 560px;
+    }
+
+    /* Live Bag Summary Pill — shows total price without opening cart */
+    .bag-summary-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      background: var(--dark);
+      color: #fff;
+      box-shadow: 0 14px 30px rgba(7, 13, 28, 0.16);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .bag-summary-btn:hover {
+      transform: translateY(-2px);
+      background: var(--accent);
+    }
+
+    .bag-summary-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: #fff;
+      stroke-width: 1.8;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .bag-summary-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.15;
+    }
+
+    .bag-summary-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .bag-summary-total {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .bag-count-badge {
+      min-width: 26px;
+      height: 26px;
+      padding: 0 7px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
-      cursor: zoom-in;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
 
-    .hand-stage.is-zoomed {
-      cursor: crosshair;
-    }
-
-    .hand-badge-top {
-      position: absolute;
-      top: 22px;
-      left: 24px;
-      right: 24px;
+    /* Filter Tabs */
+    .filter-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      z-index: 6;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid var(--border-light);
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .filter-pill:hover {
+      background: #fff;
+      border-color: rgba(7, 13, 28, 0.28);
+    }
+
+    .filter-pill.is-active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .filter-note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(7, 13, 28, 0.09);
+      border-radius: 24px;
+      padding: 16px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 34px rgba(7, 13, 28, 0.06);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 44px rgba(7, 13, 28, 0.11);
+    }
+
+    .product-card[hidden] {
+      display: none;
+    }
+
+    .product-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 0.92;
+      background: var(--card-bg);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+
+    .product-stage img {
+      position: relative;
+      z-index: 1;
+      width: 84%;
+      height: 84%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .product-card:hover .product-stage img {
+      transform: scale(1.05);
+    }
+
+    .product-cat-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 4;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(6px);
       pointer-events: none;
     }
 
-    .hand-eyebrow {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.36em;
-      color: rgba(7, 13, 28, 0.65);
-    }
-
-    .zoom-hint {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.22em;
-      color: rgba(7, 13, 28, 0.6);
-      padding: 6px 12px;
+    /* Optional Try-On Icon Button on each card */
+    .tryon-icon-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 5;
+      height: 36px;
+      padding: 0 12px;
       border-radius: 999px;
-      border: 1px solid rgba(7, 13, 28, 0.16);
-      background: rgba(233, 237, 245, 0.72);
-      backdrop-filter: blur(6px);
-      transition: opacity 0.25s ease;
+      background: rgba(233, 237, 245, 0.94);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
+      transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
     }
 
-    .hand-stage.is-zoomed .zoom-hint {
+    .tryon-icon-btn:hover {
+      background: #fff;
+      transform: scale(1.04);
+    }
+
+    .tryon-icon-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .product-info {
+      padding: 0 4px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .product-name {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .product-price {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .product-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .add-bag-btn {
+      margin-top: auto;
+      width: 100%;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(7, 13, 28, 0.22);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .add-bag-btn:hover {
+      background: var(--dark);
+      color: #fff;
+      border-color: var(--dark);
+    }
+
+    /* === OPTIONAL TRY-ON MODAL (shown ONLY when client clicks Try-On icon) === */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 16, 0.62);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
       opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
     }
 
-    .hand-zoom {
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .tryon-modal {
+      width: min(1040px, 100%);
+      max-height: 90vh;
+      background: linear-gradient(180deg, #e9edf5 0%, #f5f7fc 100%);
+      border-radius: 28px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(280px, 1fr) minmax(300px, 0.95fr);
+      box-shadow: 0 32px 72px rgba(2, 6, 16, 0.45);
+      transform: translateY(16px) scale(0.98);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.is-open .tryon-modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .tryon-stage {
       position: relative;
-      height: 94%;
-      aspect-ratio: 1360 / 2048;
-      max-width: 96%;
+      background: var(--light);
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .tryon-stage.is-neck {
+      background: #0d0706;
+    }
+
+    .tryon-stage.is-zoomed {
+      cursor: crosshair;
+    }
+
+    .tryon-zoom {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
       transform-origin: 50% 45%;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
       pointer-events: none;
     }
 
-    .hand-stage.is-zoomed .hand-zoom {
-      transform: scale(1.48);
+    .tryon-stage.is-neck .tryon-zoom {
+      align-items: center;
     }
 
-    .hand-motion {
+    .tryon-stage.is-zoomed .tryon-zoom {
+      transform: scale(1.45);
+    }
+
+    .model-canvas {
       position: relative;
-      width: 100%;
-      height: 100%;
+      height: 94%;
+      aspect-ratio: 1360 / 2048;
+      max-width: 96%;
       transform-origin: 50% 95%;
-      will-change: transform;
     }
 
-    .hand-layer {
+    .model-canvas--neck {
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+      aspect-ratio: 1280 / 1920;
+    }
+
+    .model-layer {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: contain;
       display: block;
-      user-select: none;
-      -webkit-user-drag: none;
     }
 
-    /* Ring layers sit above bare hand */
-    .hand-layer--ring {
+    .model-canvas--neck .model-layer {
+      object-fit: contain;
+      object-position: center top;
+    }
+
+    .model-layer--ring {
       z-index: 2;
       opacity: 0;
       clip-path: circle(0% at 62.9% 38.2%);
-      transition:
-        opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
-        clip-path 0.58s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity, clip-path;
+      transition: opacity 0.5s ease, clip-path 0.56s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .hand-layer--ring.is-worn {
+    .model-layer--ring.is-worn {
       opacity: 1;
       clip-path: circle(145% at 62.9% 38.2%);
     }
 
-    /* Wrist mask wrapper isolates ONLY the wrist/bracelet zone above any ring layer */
     .wrist-crop {
       position: absolute;
       inset: 0;
@@ -268,375 +593,416 @@
       mask-image: linear-gradient(to bottom, transparent 60%, #000 66%);
     }
 
-    .hand-layer--bracelet {
+    .model-layer--bracelet {
       opacity: 0;
       clip-path: circle(0% at 28% 77%);
-      transition:
-        opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
-        clip-path 0.58s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity, clip-path;
+      transition: opacity 0.5s ease, clip-path 0.56s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .hand-layer--bracelet.is-worn {
+    .model-layer--bracelet.is-worn {
       opacity: 1;
       clip-path: circle(95% at 28% 77%);
     }
 
-    /* Subtle radial sparkle blooms on finger and wrist */
-    .spark-bloom {
-      position: absolute;
-      width: 140px;
-      height: 140px;
-      transform: translate(-50%, -50%) scale(0.3);
-      border-radius: 50%;
+    .model-layer--neckset {
+      z-index: 2;
       opacity: 0;
-      pointer-events: none;
-      z-index: 4;
+      clip-path: circle(0% at 45% 35%);
+      transition: opacity 0.5s ease, clip-path 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .spark-bloom--finger {
-      left: 62.9%;
-      top: 38.2%;
+    .model-layer--neckset.is-worn {
+      opacity: 1;
+      clip-path: circle(145% at 45% 35%);
     }
 
-    .spark-bloom--wrist {
-      left: 28%;
-      top: 77%;
-      width: 170px;
-      height: 170px;
-      background: radial-gradient(
-        circle,
-        rgba(255, 255, 255, 0.85) 0%,
-        rgba(185, 205, 240, 0.35) 45%,
-        transparent 72%
-      );
-    }
-
-    .spark-bloom--blue {
-      background: radial-gradient(
-        circle,
-        rgba(58, 116, 255, 0.72) 0%,
-        rgba(30, 58, 138, 0.28) 45%,
-        transparent 72%
-      );
-    }
-
-    .spark-bloom--red {
-      background: radial-gradient(
-        circle,
-        rgba(214, 48, 82, 0.72) 0%,
-        rgba(153, 27, 51, 0.28) 45%,
-        transparent 72%
-      );
-    }
-
-    .spark-bloom--crystal {
-      background: radial-gradient(
-        circle,
-        rgba(255, 255, 255, 0.88) 0%,
-        rgba(195, 212, 240, 0.35) 45%,
-        transparent 72%
-      );
-    }
-
-    .spark-bloom--golden {
-      background: radial-gradient(
-        circle,
-        rgba(212, 175, 95, 0.78) 0%,
-        rgba(184, 155, 94, 0.3) 45%,
-        transparent 72%
-      );
-    }
-
-    /* Bottom status bar inside light stage */
-    .hand-footer {
+    .tryon-zoom-badge {
       position: absolute;
-      left: 22px;
-      right: 22px;
-      bottom: 20px;
-      z-index: 6;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 18px;
-      border-radius: 16px;
-      background: rgba(233, 237, 245, 0.86);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(7, 13, 28, 0.12);
-    }
-
-    .hand-status-label {
+      top: 18px;
+      left: 18px;
       font-size: 10px;
       text-transform: uppercase;
-      letter-spacing: 0.28em;
-      color: var(--body-copy);
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .hand-status-name {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.25;
-    }
-
-    .clear-ring-btn {
-      padding: 8px 16px;
+      letter-spacing: 0.24em;
+      padding: 6px 12px;
       border-radius: 999px;
-      border: 1px solid rgba(7, 13, 28, 0.28);
-      font-size: 13px;
+      background: rgba(255, 255, 255, 0.78);
       color: var(--ink);
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: background 0.25s ease, color 0.25s ease;
+      backdrop-filter: blur(6px);
+      z-index: 5;
+      pointer-events: none;
     }
 
-    .clear-ring-btn:hover {
+    .tryon-controls {
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      background: #fff;
+      border-left: 1px solid var(--border-light);
+    }
+
+    .tryon-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: var(--ink);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .close-btn:hover {
       background: var(--ink);
       color: #fff;
     }
 
-    .clear-ring-btn[hidden] {
-      display: none;
+    .tryon-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
     }
 
-    /* Right: Rings & Bracelets Catalog */
-    .catalog-panel {
+    .tryon-tab {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--border-light);
+      color: var(--muted);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .tryon-tab.is-active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .tryon-group-title {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      color: var(--muted);
+      margin: 10px 0 8px;
+    }
+
+    .tryon-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tryon-chip {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--light);
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tryon-chip.is-active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .tryon-actions {
+      margin-top: auto;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      height: 46px;
+      border-radius: 999px;
+      background: var(--dark);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      transition: background 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+    }
+
+    .btn-ghost {
+      padding: 0 18px;
+      height: 46px;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .btn-ghost:hover {
+      background: var(--light);
+    }
+
+    /* === CART & CHECKOUT DRAWER === */
+    .cart-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 16, 0.56);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .cart-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(460px, 100vw);
+      background: #fff;
+      color: var(--ink);
+      z-index: 61;
       display: flex;
       flex-direction: column;
-      padding: 4px 0 20px;
+      box-shadow: -20px 0 60px rgba(2, 6, 16, 0.28);
+      transform: translateX(100%);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .catalog-eyebrow {
+    .cart-backdrop.is-open .cart-drawer {
+      transform: translateX(0);
+    }
+
+    .cart-head {
+      padding: 22px 26px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cart-head h2 {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .cart-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 26px;
+    }
+
+    .cart-empty {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .cart-item-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      background: var(--card-bg);
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cart-item-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .cart-item-name {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .cart-item-price {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border-light);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 13px;
+    }
+
+    .qty-btn {
+      font-size: 16px;
+      line-height: 1;
+      padding: 0 3px;
+    }
+
+    /* Payment Selection & Validation Form */
+    .checkout-box {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .pay-methods {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 10px 0 16px;
+    }
+
+    .pay-option {
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .pay-option.is-active {
+      background: var(--dark);
+      color: #fff;
+      border-color: var(--dark);
+    }
+
+    .pay-option svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      fill: none;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field-label {
+      display: block;
       font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.45em;
-      color: rgba(255, 255, 255, 0.65);
-      margin-bottom: 10px;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 5px;
     }
 
-    .catalog-title {
-      font-size: 46px;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      line-height: 1.05;
-      color: #fff;
-      margin-bottom: 10px;
+    .field-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(7, 13, 28, 0.2);
+      background: #fff;
+      color: var(--ink);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease;
     }
 
-    .catalog-desc {
-      font-size: 15px;
-      line-height: 1.58;
-      color: var(--grey);
-      max-width: 540px;
-      margin-bottom: 26px;
+    .field-input:focus {
+      border-color: var(--accent);
     }
 
-    .section-label-row {
+    .field-input.is-invalid {
+      border-color: var(--ruby);
+    }
+
+    .field-error {
+      display: block;
+      min-height: 15px;
+      font-size: 11px;
+      color: var(--ruby);
+      margin-top: 3px;
+    }
+
+    .cart-foot {
+      padding: 18px 26px 24px;
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-2);
+    }
+
+    .cart-total-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 14px;
-    }
-
-    .section-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.36em;
-      color: rgba(255, 255, 255, 0.72);
-    }
-
-    .section-count {
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.5);
-    }
-
-    /* Jewelry Cards Grid */
-    .item-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-
-    .item-card {
-      position: relative;
-      background: var(--card-bg);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 18px;
-      padding: 16px 18px 18px;
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .item-card:hover {
-      border-color: rgba(255, 255, 255, 0.45);
-      transform: translateY(-2px);
-    }
-
-    .item-card.is-active[data-accent="blue"] {
-      border-color: #3a74ff;
-      box-shadow: 0 0 0 1px rgba(58, 116, 255, 0.35), 0 14px 32px rgba(30, 58, 138, 0.28);
-    }
-
-    .item-card.is-active[data-accent="red"] {
-      border-color: #c93b55;
-      box-shadow: 0 0 0 1px rgba(201, 59, 85, 0.35), 0 14px 32px rgba(153, 27, 51, 0.28);
-    }
-
-    .item-card.is-active[data-accent="crystal"] {
-      border-color: rgba(226, 232, 240, 0.85);
-      box-shadow: 0 0 0 1px rgba(226, 232, 240, 0.3), 0 14px 32px rgba(148, 163, 184, 0.2);
-    }
-
-    .item-card.is-active[data-accent="golden"] {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 1px rgba(184, 155, 94, 0.4), 0 14px 32px rgba(184, 155, 94, 0.22);
-    }
-
-    .item-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-
-    .item-card-sub {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.28em;
-      color: rgba(255, 255, 255, 0.58);
-    }
-
-    .item-card-pill {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      color: rgba(255, 255, 255, 0.72);
-      transition: background 0.25s ease, color 0.25s ease;
-    }
-
-    .item-card.is-active[data-accent="blue"] .item-card-pill {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .item-card.is-active[data-accent="red"] .item-card-pill {
-      background: var(--ruby);
-      color: #fff;
-    }
-
-    .item-card.is-active[data-accent="crystal"] .item-card-pill {
-      background: #e2e8f0;
-      color: var(--ink);
-    }
-
-    .item-card.is-active[data-accent="golden"] .item-card-pill {
-      background: var(--gold);
-      color: #fff;
-    }
-
-    .item-card-thumb {
-      width: 100%;
-      aspect-ratio: 1 / 0.78;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 2px 0 6px;
-      overflow: hidden;
-    }
-
-    .item-card-thumb img {
-      width: 84%;
-      height: 84%;
-      object-fit: contain;
-      display: block;
-      -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
-      mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .item-card:hover .item-card-thumb img {
-      transform: scale(1.06);
-    }
-
-    .item-card-name {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 700;
-      letter-spacing: -0.01em;
-      color: #fff;
-      margin-bottom: 3px;
     }
 
-    .item-card-meta {
-      font-size: 12px;
-      color: var(--grey);
+    .order-success {
+      padding: 28px 18px;
+      border-radius: 18px;
+      background: var(--light);
+      text-align: center;
+      border: 1px solid rgba(30, 58, 138, 0.2);
     }
 
-    /* Other Accessories Preview List */
-    .acc-list {
-      list-style: none;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    .order-success h3 {
+      font-size: 24px;
+      margin-bottom: 8px;
+      color: var(--accent);
     }
 
-    .acc-item {
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    .order-success p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
     }
 
-    .acc-btn {
-      width: 100%;
-      padding: 13px 4px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      text-align: left;
-      transition: padding-left 0.25s ease;
-    }
-
-    .acc-btn:hover {
-      padding-left: 10px;
-    }
-
-    .acc-left {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .acc-name {
-      font-size: 17px;
-      color: #fff;
-    }
-
-    .acc-rule {
-      width: 48px;
-      height: 1px;
-      background: rgba(255, 255, 255, 0.35);
-      transition: width 0.25s ease;
-    }
-
-    .acc-btn:hover .acc-rule {
-      width: 72px;
-    }
-
-    .acc-tag {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.26em;
-      color: rgba(255, 255, 255, 0.48);
-    }
-
-    /* Subtle toast */
+    /* Toast */
     .demo-toast {
       position: fixed;
       left: 50%;
@@ -645,11 +1011,10 @@
       padding: 10px 22px;
       border-radius: 999px;
       background: rgba(7, 13, 28, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.22);
       color: #fff;
       font-size: 14px;
-      letter-spacing: 0.04em;
-      z-index: 30;
+      letter-spacing: 0.03em;
+      z-index: 80;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease, transform 0.25s ease;
@@ -660,19 +1025,29 @@
       transform: translate(-50%, 0);
     }
 
-    /* Responsive Mobile / Tablet */
-    @media (max-width: 960px) {
+    @media (max-width: 1024px) {
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .tryon-modal {
+        grid-template-columns: 1fr;
+        max-height: 92vh;
+        overflow-y: auto;
+      }
+      .tryon-stage {
+        min-height: 360px;
+        height: 44vh;
+      }
+    }
+
+    @media (max-width: 820px) {
       .nav {
         height: auto;
         padding: 14px 20px;
         flex-wrap: wrap;
         gap: 10px;
       }
-
-      .nav-logo {
-        font-size: 22px;
-      }
-
+      .nav-logo { font-size: 22px; }
       .nav-links {
         order: 3;
         width: 100%;
@@ -681,44 +1056,9 @@
         font-size: 13px;
         padding-top: 6px;
       }
-
-      .nav-icon-btn {
-        width: 32px;
-        height: 32px;
-      }
-
-      .atelier {
-        grid-template-columns: 1fr;
-        padding: 18px 20px 36px;
-        gap: 28px;
-      }
-
-      .hand-stage {
-        position: relative;
-        top: 0;
-        min-height: 460px;
-        height: 58vh;
-        max-height: 540px;
-      }
-
-      .catalog-title {
-        font-size: 36px;
-      }
-
-      .item-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .acc-rule {
-        display: none;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition: none !important;
-        animation: none !important;
-      }
+      .nav-icon-btn { width: 32px; height: 32px; }
+      .page-wrap { padding: 26px 20px 80px; }
+      .product-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -744,176 +1084,134 @@
           <line x1="16" y1="16" x2="20" y2="20" />
         </svg>
       </button>
-      <button type="button" class="nav-icon-btn" aria-label="Account">
+      <button type="button" class="nav-icon-btn" id="navBagBtn" aria-label="Open shopping bag">
         <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="8" r="4" />
-          <path d="M5 20a7 7 0 0 1 14 0" />
+          <path d="M6 7h12l-1 13H7L6 7z" />
+          <path d="M9 7V5a3 3 0 0 1 6 0v2" />
         </svg>
       </button>
     </div>
   </nav>
 
-  <main class="atelier">
-    <!-- Left: Bare Hand + Layered Ring & Bracelet Try-On + Hover Zoom -->
-    <section class="hand-stage" id="handStage" aria-label="Hand ring and bracelet try-on preview">
-      <div class="hand-badge-top">
-        <span class="hand-eyebrow">Atelier Try-On</span>
-        <span class="zoom-hint">Hover hand to zoom</span>
+  <main class="page-wrap">
+    <header class="collection-head">
+      <div>
+        <p class="eyebrow">Fine Jewellery Collection</p>
+        <h1 class="page-title">Gemstones &amp; Parures</h1>
+        <p class="page-subtitle">
+          Explore our signature rings, bracelets, and matched necklace sets. Use the try-on icon on any piece whenever you wish to preview it on a model.
+        </p>
       </div>
 
-      <div class="hand-zoom" id="handZoom">
-        <div class="hand-motion" id="handMotion">
-          <!-- Base bare hand -->
-          <img class="hand-layer" src="./assests/handBare.webp" alt="Bare hand ready for jewellery try-on" />
+      <!-- Total Price visible without opening the cart -->
+      <button type="button" class="bag-summary-btn" id="openBagBtn" aria-label="View bag and checkout">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 7h12l-1 13H7L6 7z" />
+          <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+        </svg>
+        <span class="bag-summary-meta">
+          <span class="bag-summary-label">Bag Total</span>
+          <span class="bag-summary-total" id="liveTotalText">$0</span>
+        </span>
+        <span class="bag-count-badge" id="liveCountBadge">0</span>
+      </button>
+    </header>
 
-          <!-- Ring layers -->
-          <img class="hand-layer hand-layer--ring" id="handRingBlue" src="./assests/hand.webp" alt="Hand wearing Royal Blue Sapphire ring" />
-          <img class="hand-layer hand-layer--ring" id="handRingRed" src="./assests/hand_red.webp" alt="Hand wearing Crimson Ruby ring" />
-          <img class="hand-layer hand-layer--ring" id="handRingCrystal" src="./assests/hand_crystal ring.webp" alt="Hand wearing Brilliant Solitaire ring" />
-          <img class="hand-layer hand-layer--ring" id="handRingGolden" src="./assests/hand_crystal golden ring.webp" alt="Hand wearing Aurelia Pear gold ring" />
-
-          <!-- Bracelet layers masked strictly to wrist region so any ring + any bracelet combine seamlessly -->
-          <div class="wrist-crop">
-            <img class="hand-layer hand-layer--bracelet" id="handBraceletCrystal" src="./assests/hand_crystal bracelet.webp" alt="Wrist wearing Multi-Cut Diamond Tennis bracelet" />
-            <img class="hand-layer hand-layer--bracelet" id="handBraceletSilver" src="./assests/hand_selver bracelet.webp" alt="Wrist wearing Pavé Link bracelet" />
-          </div>
-
-          <!-- Finger & Wrist sparkle blooms -->
-          <div class="spark-bloom spark-bloom--finger" id="fingerBloom" aria-hidden="true"></div>
-          <div class="spark-bloom spark-bloom--wrist" id="wristBloom" aria-hidden="true"></div>
-        </div>
+    <div class="filter-bar">
+      <div class="filter-pills" role="tablist" aria-label="Category filter">
+        <button type="button" class="filter-pill is-active" data-filter="all">All Pieces (9)</button>
+        <button type="button" class="filter-pill" data-filter="ring">Rings (4)</button>
+        <button type="button" class="filter-pill" data-filter="bracelet">Bracelets (2)</button>
+        <button type="button" class="filter-pill" data-filter="set">Necklace &amp; Earrings (3)</button>
       </div>
+      <span class="filter-note">Click the eye icon on any card to open virtual try-on</span>
+    </div>
 
-      <div class="hand-footer">
-        <div>
-          <span class="hand-status-label">Currently Worn</span>
-          <span class="hand-status-name" id="handStatusName">Bare Hand</span>
-        </div>
-        <button type="button" class="clear-ring-btn" id="clearAllBtn" hidden>Clear All</button>
-      </div>
-    </section>
-
-    <!-- Right: Rings + Bracelets + Other Accessories -->
-    <section class="catalog-panel" aria-label="Gemstones and accessories">
-      <p class="catalog-eyebrow">The Collection</p>
-      <h1 class="catalog-title">Gemstones &amp; Settings</h1>
-      <p class="catalog-desc">
-        Pair any ring with a bracelet to preview them together on the hand. Hover over the hand to zoom in and inspect every detail.
-      </p>
-
-      <div class="section-label-row">
-        <span class="section-label">Signature Rings</span>
-        <span class="section-count">04</span>
-      </div>
-
-      <div class="item-grid">
-        <button type="button" class="item-card" data-kind="ring" data-key="blue" data-accent="blue" aria-pressed="false">
-          <div class="item-card-top">
-            <span class="item-card-sub">Oval Setting</span>
-            <span class="item-card-pill" data-pill>Try On</span>
-          </div>
-          <div class="item-card-thumb">
-            <img src="./assests/ring.webp" alt="Royal Blue Sapphire oval solitaire ring" />
-          </div>
-          <h2 class="item-card-name">Royal Blue Sapphire</h2>
-          <p class="item-card-meta">Pav&eacute; Shoulders &middot; Platinum</p>
-        </button>
-
-        <button type="button" class="item-card" data-kind="ring" data-key="red" data-accent="red" aria-pressed="false">
-          <div class="item-card-top">
-            <span class="item-card-sub">Oval Setting</span>
-            <span class="item-card-pill" data-pill>Try On</span>
-          </div>
-          <div class="item-card-thumb">
-            <img src="./assests/ring_red.webp" alt="Crimson Ruby oval solitaire ring" />
-          </div>
-          <h2 class="item-card-name">Crimson Ruby</h2>
-          <p class="item-card-meta">Pav&eacute; Shoulders &middot; Platinum</p>
-        </button>
-
-        <button type="button" class="item-card" data-kind="ring" data-key="crystal" data-accent="crystal" aria-pressed="false">
-          <div class="item-card-top">
-            <span class="item-card-sub">Round Cut</span>
-            <span class="item-card-pill" data-pill>Try On</span>
-          </div>
-          <div class="item-card-thumb">
-            <img src="./assests/crystal ring.png" alt="Brilliant Solitaire diamond ring" />
-          </div>
-          <h2 class="item-card-name">Brilliant Solitaire</h2>
-          <p class="item-card-meta">Six-Prong &middot; Platinum</p>
-        </button>
-
-        <button type="button" class="item-card" data-kind="ring" data-key="golden" data-accent="golden" aria-pressed="false">
-          <div class="item-card-top">
-            <span class="item-card-sub">Pear Cut</span>
-            <span class="item-card-pill" data-pill>Try On</span>
-          </div>
-          <div class="item-card-thumb">
-            <img src="./assests/crystal golden ring.png" alt="Aurelia Pear diamond and gold ring" />
-          </div>
-          <h2 class="item-card-name">Aurelia Pear</h2>
-          <p class="item-card-meta">Marquise Crown &middot; 18k Gold</p>
-        </button>
-      </div>
-
-      <div class="section-label-row">
-        <span class="section-label">Bracelets</span>
-        <span class="section-count">Pair with any ring</span>
-      </div>
-
-      <div class="item-grid">
-        <button type="button" class="item-card" data-kind="bracelet" data-key="crystal-b" data-accent="crystal" aria-pressed="false">
-          <div class="item-card-top">
-            <span class="item-card-sub">Tennis Line</span>
-            <span class="item-card-pill" data-pill>Try On</span>
-          </div>
-          <div class="item-card-thumb">
-            <img src="./assests/crystal bracelet.png" alt="Multi-Cut Diamond Tennis bracelet" />
-          </div>
-          <h2 class="item-card-name">Multi-Cut Tennis</h2>
-          <p class="item-card-meta">Mixed Diamonds &middot; Platinum</p>
-        </button>
-
-        <button type="button" class="item-card" data-kind="bracelet" data-key="silver-b" data-accent="crystal" aria-pressed="false">
-          <div class="item-card-top">
-            <span class="item-card-sub">Chain Link</span>
-            <span class="item-card-pill" data-pill>Try On</span>
-          </div>
-          <div class="item-card-thumb">
-            <img src="./assests/selver bracelet.webp" alt="Pavé Link white gold bracelet" />
-          </div>
-          <h2 class="item-card-name">Pav&eacute; Link</h2>
-          <p class="item-card-meta">Interwoven &middot; White Gold</p>
-        </button>
-      </div>
-
-      <div class="section-label-row">
-        <span class="section-label">More Accessories</span>
-        <span class="section-count">Atelier Preview</span>
-      </div>
-
-      <ul class="acc-list">
-        <li class="acc-item">
-          <button type="button" class="acc-btn" data-acc="Sapphire Pendants">
-            <span class="acc-left">
-              <span class="acc-name">Sapphire Pendants.</span>
-              <span class="acc-rule"></span>
-            </span>
-            <span class="acc-tag">Coming Soon</span>
-          </button>
-        </li>
-        <li class="acc-item">
-          <button type="button" class="acc-btn" data-acc="Halo Diamond Studs">
-            <span class="acc-left">
-              <span class="acc-name">Halo Diamond Studs.</span>
-              <span class="acc-rule"></span>
-            </span>
-            <span class="acc-tag">Coming Soon</span>
-          </button>
-        </li>
-      </ul>
-    </section>
+    <section class="product-grid" id="productGrid" aria-label="All jewellery products"></section>
   </main>
+
+  <!-- Optional Try-On Studio Modal (hidden unless client clicks try-on icon) -->
+  <div class="modal-backdrop" id="tryonBackdrop" aria-hidden="true">
+    <div class="tryon-modal" role="dialog" aria-modal="true" aria-label="Model try-on preview">
+      <div class="tryon-stage" id="tryonStage">
+        <span class="tryon-zoom-badge">Hover model to zoom</span>
+        <div class="tryon-zoom" id="tryonZoom">
+          <!-- Hand + Wrist Model -->
+          <div class="model-canvas" id="handCanvas">
+            <img class="model-layer" src="./assests/handBare.webp" alt="Bare hand model" />
+            <img class="model-layer model-layer--ring" data-ring-layer="blue" src="./assests/hand.webp" alt="Hand wearing Royal Blue Sapphire" />
+            <img class="model-layer model-layer--ring" data-ring-layer="red" src="./assests/hand_red.webp" alt="Hand wearing Crimson Ruby" />
+            <img class="model-layer model-layer--ring" data-ring-layer="crystal" src="./assests/hand_crystal ring.webp" alt="Hand wearing Brilliant Solitaire" />
+            <img class="model-layer model-layer--ring" data-ring-layer="golden" src="./assests/hand_crystal golden ring.webp" alt="Hand wearing Aurelia Pear" />
+            <div class="wrist-crop">
+              <img class="model-layer model-layer--bracelet" data-bracelet-layer="crystal-b" src="./assests/hand_crystal bracelet.webp" alt="Wrist wearing Multi-Cut Tennis" />
+              <img class="model-layer model-layer--bracelet" data-bracelet-layer="silver-b" src="./assests/hand_selver bracelet.webp" alt="Wrist wearing Pavé Link" />
+            </div>
+          </div>
+
+          <!-- Neck & Ear Model -->
+          <div class="model-canvas model-canvas--neck" id="neckCanvas" hidden>
+            <img class="model-layer" src="./assests/bare model.webp" alt="Bare neck and ear model" />
+            <img class="model-layer model-layer--neckset" data-set-layer="set1" src="./assests/model for Necklace & Earrings Set 1.webp" alt="Model wearing Rosé Halo Parure" />
+            <img class="model-layer model-layer--neckset" data-set-layer="set2" src="./assests/model for Necklace & Earrings Set 2.webp" alt="Model wearing Celeste Marquise Set" />
+            <img class="model-layer model-layer--neckset" data-set-layer="set3" src="./assests/model for Necklace & Earrings Set 3.webp" alt="Model wearing Aurelia Scroll Set" />
+          </div>
+        </div>
+      </div>
+
+      <div class="tryon-controls">
+        <div class="tryon-header">
+          <div>
+            <p class="eyebrow" style="margin-bottom:4px;">Optional Studio Preview</p>
+            <h2 style="font-size:26px;font-weight:700;" id="tryonTitle">Model Try-On</h2>
+          </div>
+          <button type="button" class="close-btn" id="closeTryonBtn" aria-label="Close try-on">&times;</button>
+        </div>
+
+        <div class="tryon-tabs">
+          <button type="button" class="tryon-tab is-active" data-mode="hand">Hand &amp; Wrist</button>
+          <button type="button" class="tryon-tab" data-mode="neck">Neck &amp; Earrings</button>
+        </div>
+
+        <div id="handControls">
+          <p class="tryon-group-title">Rings</p>
+          <div class="tryon-chip-list" id="ringChips"></div>
+          <p class="tryon-group-title">Bracelets (pair with any ring)</p>
+          <div class="tryon-chip-list" id="braceletChips"></div>
+        </div>
+
+        <div id="neckControls" hidden>
+          <p class="tryon-group-title">Necklace &amp; Earrings Sets</p>
+          <div class="tryon-chip-list" id="setChips"></div>
+        </div>
+
+        <div class="tryon-actions">
+          <button type="button" class="btn-ghost" id="bareResetBtn">Bare Model</button>
+          <button type="button" class="btn-primary" id="tryonAddBagBtn">Add Selected to Bag</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart & Checkout Drawer -->
+  <div class="cart-backdrop" id="cartBackdrop" aria-hidden="true">
+    <aside class="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping Bag and Checkout">
+      <div class="cart-head">
+        <h2>Your Bag</h2>
+        <button type="button" class="close-btn" id="closeCartBtn" aria-label="Close bag">&times;</button>
+      </div>
+
+      <div class="cart-body" id="cartBody"></div>
+
+      <div class="cart-foot" id="cartFoot">
+        <div class="cart-total-row">
+          <span>Total</span>
+          <span id="drawerTotalText">$0</span>
+        </div>
+        <button type="button" class="btn-primary" id="placeOrderBtn" style="width:100%;">Complete Order</button>
+      </div>
+    </aside>
+  </div>
 
   <div class="demo-toast" id="demoToast" role="status" aria-live="polite"></div>
 
@@ -921,195 +1219,559 @@
     (function () {
       'use strict';
 
-      const handStage = document.getElementById('handStage');
-      const handZoom = document.getElementById('handZoom');
-      const handMotion = document.getElementById('handMotion');
-      const fingerBloom = document.getElementById('fingerBloom');
-      const wristBloom = document.getElementById('wristBloom');
-      const handStatusName = document.getElementById('handStatusName');
-      const clearAllBtn = document.getElementById('clearAllBtn');
+      const PRODUCTS = [
+        { id: 'blue', kind: 'ring', name: 'Royal Blue Sapphire', meta: 'Oval Solitaire · Platinum', price: 4850, img: './assests/ring.webp' },
+        { id: 'red', kind: 'ring', name: 'Crimson Ruby', meta: 'Oval Solitaire · Platinum', price: 5200, img: './assests/ring_red.webp' },
+        { id: 'crystal', kind: 'ring', name: 'Brilliant Solitaire', meta: 'Six-Prong Diamond · Platinum', price: 4400, img: './assests/crystal ring.webp' },
+        { id: 'golden', kind: 'ring', name: 'Aurelia Pear', meta: 'Marquise Crown · 18k Gold', price: 4950, img: './assests/crystal golden ring.webp' },
+        { id: 'crystal-b', kind: 'bracelet', name: 'Multi-Cut Tennis', meta: 'Mixed Diamonds · Platinum', price: 3600, img: './assests/crystal bracelet.webp' },
+        { id: 'silver-b', kind: 'bracelet', name: 'Pav\u00e9 Link', meta: 'Interwoven Chain · White Gold', price: 2950, img: './assests/selver bracelet.webp' },
+        { id: 'set1', kind: 'set', name: 'Ros\u00e9 Halo Parure', meta: 'Rose-Tinted Crystal · Necklace & Drop Earrings', price: 6800, img: './assests/Necklace & Earrings Set 1.webp' },
+        { id: 'set2', kind: 'set', name: 'Celeste Marquise Set', meta: 'Floral Diamond Cluster · Necklace & Earrings', price: 7400, img: './assests/Necklace & Earrings Set 2.webp' },
+        { id: 'set3', kind: 'set', name: 'Aurelia Scroll Set', meta: '18k Gold Filigree · Necklace & Earrings', price: 6200, img: './assests/Necklace & Earrings Set 3.webp' }
+      ];
+
+      const fmtMoney = (n) => '$' + n.toLocaleString('en-US');
+
+      const productGrid = document.getElementById('productGrid');
+      const liveTotalText = document.getElementById('liveTotalText');
+      const liveCountBadge = document.getElementById('liveCountBadge');
       const demoToast = document.getElementById('demoToast');
 
-      const rmQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-      let activeRing = null;
-      let activeBracelet = null;
-      let motionAnim = null;
-      let fingerAnim = null;
-      let wristAnim = null;
-
-      const RINGS = {
-        blue: {
-          name: 'Royal Blue Sapphire',
-          layer: document.getElementById('handRingBlue'),
-          bloomClass: 'spark-bloom spark-bloom--finger spark-bloom--blue'
-        },
-        red: {
-          name: 'Crimson Ruby',
-          layer: document.getElementById('handRingRed'),
-          bloomClass: 'spark-bloom spark-bloom--finger spark-bloom--red'
-        },
-        crystal: {
-          name: 'Brilliant Solitaire',
-          layer: document.getElementById('handRingCrystal'),
-          bloomClass: 'spark-bloom spark-bloom--finger spark-bloom--crystal'
-        },
-        golden: {
-          name: 'Aurelia Pear',
-          layer: document.getElementById('handRingGolden'),
-          bloomClass: 'spark-bloom spark-bloom--finger spark-bloom--golden'
-        }
-      };
-
-      const BRACELETS = {
-        'crystal-b': {
-          name: 'Multi-Cut Tennis',
-          layer: document.getElementById('handBraceletCrystal')
-        },
-        'silver-b': {
-          name: 'Pav\u00e9 Link',
-          layer: document.getElementById('handBraceletSilver')
-        }
-      };
-
-      const cards = Array.from(document.querySelectorAll('.item-card'));
-
-      function playMotionSettle() {
-        if (rmQuery.matches || typeof handMotion.animate !== 'function') return;
-        if (motionAnim) motionAnim.cancel();
-        motionAnim = handMotion.animate(
-          [
-            { transform: 'translateY(8px) scale(0.985)' },
-            { transform: 'translateY(0) scale(1)' }
-          ],
-          {
-            duration: 520,
-            easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
-          }
-        );
-      }
-
-      function playFingerBloom(ringKey) {
-        if (!ringKey || rmQuery.matches || typeof fingerBloom.animate !== 'function') return;
-        fingerBloom.className = RINGS[ringKey].bloomClass;
-        if (fingerAnim) fingerAnim.cancel();
-        fingerAnim = fingerBloom.animate(
-          [
-            { opacity: 0.85, transform: 'translate(-50%, -50%) scale(0.25)' },
-            { opacity: 0, transform: 'translate(-50%, -50%) scale(1.9)' }
-          ],
-          {
-            duration: 640,
-            easing: 'cubic-bezier(0.16, 1, 0.3, 1)'
-          }
-        );
-      }
-
-      function playWristBloom() {
-        if (rmQuery.matches || typeof wristBloom.animate !== 'function') return;
-        if (wristAnim) wristAnim.cancel();
-        wristAnim = wristBloom.animate(
-          [
-            { opacity: 0.85, transform: 'translate(-50%, -50%) scale(0.25)' },
-            { opacity: 0, transform: 'translate(-50%, -50%) scale(1.85)' }
-          ],
-          {
-            duration: 640,
-            easing: 'cubic-bezier(0.16, 1, 0.3, 1)'
-          }
-        );
-      }
-
-      function syncUI() {
-        Object.keys(RINGS).forEach((k) => {
-          RINGS[k].layer.classList.toggle('is-worn', k === activeRing);
-        });
-        Object.keys(BRACELETS).forEach((k) => {
-          BRACELETS[k].layer.classList.toggle('is-worn', k === activeBracelet);
-        });
-
-        cards.forEach((card) => {
-          const isRing = card.dataset.kind === 'ring';
-          const isOn = isRing ? card.dataset.key === activeRing : card.dataset.key === activeBracelet;
-          card.classList.toggle('is-active', isOn);
-          card.setAttribute('aria-pressed', String(isOn));
-          card.querySelector('[data-pill]').textContent = isOn ? 'Worn' : 'Try On';
-        });
-
-        const parts = [];
-        if (activeRing) parts.push(RINGS[activeRing].name);
-        if (activeBracelet) parts.push(BRACELETS[activeBracelet].name);
-        handStatusName.textContent = parts.length ? parts.join(' + ') : 'Bare Hand';
-        clearAllBtn.hidden = parts.length === 0;
-      }
-
-      cards.forEach((card) => {
-        card.addEventListener('click', () => {
-          const { kind, key } = card.dataset;
-          if (kind === 'ring') {
-            activeRing = activeRing === key ? null : key;
-            syncUI();
-            playMotionSettle();
-            if (activeRing) playFingerBloom(activeRing);
-          } else {
-            activeBracelet = activeBracelet === key ? null : key;
-            syncUI();
-            playMotionSettle();
-            if (activeBracelet) playWristBloom();
-          }
-        });
-      });
-
-      clearAllBtn.addEventListener('click', () => {
-        if (!activeRing && !activeBracelet) return;
-        activeRing = null;
-        activeBracelet = null;
-        syncUI();
-        playMotionSettle();
-      });
-
-      // Hover zoom tracking pointer over hand stage
-      function updateZoomOrigin(clientX, clientY) {
-        const rect = handZoom.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const xPct = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
-        const yPct = Math.max(0, Math.min(100, ((clientY - rect.top) / rect.height) * 100));
-        handZoom.style.transformOrigin = `${xPct.toFixed(1)}% ${yPct.toFixed(1)}%`;
-      }
-
-      handStage.addEventListener('pointerenter', (e) => {
-        if (e.pointerType !== 'mouse') return;
-        updateZoomOrigin(e.clientX, e.clientY);
-        handStage.classList.add('is-zoomed');
-      });
-
-      handStage.addEventListener('pointermove', (e) => {
-        if (e.pointerType !== 'mouse' || !handStage.classList.contains('is-zoomed')) return;
-        updateZoomOrigin(e.clientX, e.clientY);
-      });
-
-      handStage.addEventListener('pointerleave', () => {
-        handStage.classList.remove('is-zoomed');
-        handZoom.style.transformOrigin = '50% 45%';
-      });
-
-      // Placeholder feedback for upcoming accessories
       let toastTimer = 0;
       function showToast(msg) {
         demoToast.textContent = msg;
         demoToast.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => demoToast.classList.remove('show'), 2000);
+        toastTimer = setTimeout(() => demoToast.classList.remove('show'), 1900);
       }
 
-      document.querySelectorAll('.acc-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          showToast(`${btn.dataset.acc} — virtual try-on coming soon`);
+      // === 1. RENDER PRODUCT GRID (No model shown initially) ===
+      function renderProducts() {
+        const kindLabel = { ring: 'Ring', bracelet: 'Bracelet', set: 'Necklace & Earrings' };
+        productGrid.innerHTML = PRODUCTS.map((p) => `
+          <article class="product-card" data-kind="${p.kind}">
+            <div class="product-stage" data-tryon="${p.id}">
+              <span class="product-cat-tag">${kindLabel[p.kind]}</span>
+              <button type="button" class="tryon-icon-btn" data-tryon="${p.id}" aria-label="Try ${p.name} on model" title="Preview on model">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <span>Try On</span>
+              </button>
+              <img src="${p.img}" alt="${p.name}" />
+            </div>
+            <div class="product-info">
+              <div class="product-title-row">
+                <h2 class="product-name">${p.name}</h2>
+                <span class="product-price">${fmtMoney(p.price)}</span>
+              </div>
+              <p class="product-meta">${p.meta}</p>
+              <button type="button" class="add-bag-btn" data-add="${p.id}">Add to Bag</button>
+            </div>
+          </article>
+        `).join('');
+      }
+      renderProducts();
+
+      // Category filtering
+      const filterPills = Array.from(document.querySelectorAll('.filter-pill'));
+      const productCards = Array.from(document.querySelectorAll('.product-card'));
+      filterPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const f = pill.dataset.filter;
+          filterPills.forEach((p) => p.classList.toggle('is-active', p === pill));
+          productCards.forEach((c) => {
+            c.hidden = f !== 'all' && c.dataset.kind !== f;
+          });
         });
+      });
+
+      // === 2. OPTIONAL MODEL TRY-ON MODAL ===
+      const tryonBackdrop = document.getElementById('tryonBackdrop');
+      const tryonStage = document.getElementById('tryonStage');
+      const tryonZoom = document.getElementById('tryonZoom');
+      const handCanvas = document.getElementById('handCanvas');
+      const neckCanvas = document.getElementById('neckCanvas');
+      const handControls = document.getElementById('handControls');
+      const neckControls = document.getElementById('neckControls');
+      const tryonTabs = Array.from(document.querySelectorAll('.tryon-tab'));
+      const ringChipsEl = document.getElementById('ringChips');
+      const braceletChipsEl = document.getElementById('braceletChips');
+      const setChipsEl = document.getElementById('setChips');
+
+      let tryonMode = 'hand'; // 'hand' | 'neck'
+      let activeRing = null;
+      let activeBracelet = null;
+      let activeSet = null;
+      let lastFocusedId = null;
+
+      function buildChips() {
+        const makeChips = (list, container, kind) => {
+          container.innerHTML = list.map((p) =>
+            `<button type="button" class="tryon-chip" data-chip-kind="${kind}" data-chip-id="${p.id}">${p.name}</button>`
+          ).join('');
+        };
+        makeChips(PRODUCTS.filter((p) => p.kind === 'ring'), ringChipsEl, 'ring');
+        makeChips(PRODUCTS.filter((p) => p.kind === 'bracelet'), braceletChipsEl, 'bracelet');
+        makeChips(PRODUCTS.filter((p) => p.kind === 'set'), setChipsEl, 'set');
+      }
+      buildChips();
+
+      function syncTryonUI() {
+        const isHand = tryonMode === 'hand';
+        tryonStage.classList.toggle('is-neck', !isHand);
+        handCanvas.hidden = !isHand;
+        handControls.hidden = !isHand;
+        neckCanvas.hidden = isHand;
+        neckControls.hidden = isHand;
+
+        tryonTabs.forEach((t) => t.classList.toggle('is-active', t.dataset.mode === tryonMode));
+
+        document.querySelectorAll('[data-ring-layer]').forEach((el) => {
+          el.classList.toggle('is-worn', el.dataset.ringLayer === activeRing);
+        });
+        document.querySelectorAll('[data-bracelet-layer]').forEach((el) => {
+          el.classList.toggle('is-worn', el.dataset.braceletLayer === activeBracelet);
+        });
+        document.querySelectorAll('[data-set-layer]').forEach((el) => {
+          el.classList.toggle('is-worn', el.dataset.setLayer === activeSet);
+        });
+
+        document.querySelectorAll('.tryon-chip').forEach((chip) => {
+          const { chipKind, chipId } = chip.dataset;
+          const on =
+            (chipKind === 'ring' && chipId === activeRing) ||
+            (chipKind === 'bracelet' && chipId === activeBracelet) ||
+            (chipKind === 'set' && chipId === activeSet);
+          chip.classList.toggle('is-active', on);
+        });
+      }
+
+      function openTryonFor(productId) {
+        const prod = PRODUCTS.find((p) => p.id === productId);
+        if (!prod) return;
+        lastFocusedId = prod.id;
+        if (prod.kind === 'set') {
+          tryonMode = 'neck';
+          activeSet = prod.id;
+        } else if (prod.kind === 'ring') {
+          tryonMode = 'hand';
+          activeRing = prod.id;
+        } else {
+          tryonMode = 'hand';
+          activeBracelet = prod.id;
+        }
+        syncTryonUI();
+        tryonBackdrop.classList.add('is-open');
+        tryonBackdrop.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeTryon() {
+        tryonBackdrop.classList.remove('is-open');
+        tryonBackdrop.setAttribute('aria-hidden', 'true');
+        tryonStage.classList.remove('is-zoomed');
+      }
+
+      document.getElementById('closeTryonBtn').addEventListener('click', closeTryon);
+      tryonBackdrop.addEventListener('click', (e) => {
+        if (e.target === tryonBackdrop) closeTryon();
+      });
+
+      tryonTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tryonMode = tab.dataset.mode;
+          syncTryonUI();
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        const tryBtn = e.target.closest('[data-tryon]');
+        if (tryBtn) {
+          openTryonFor(tryBtn.dataset.tryon);
+          return;
+        }
+        const chip = e.target.closest('.tryon-chip');
+        if (chip) {
+          const { chipKind, chipId } = chip.dataset;
+          lastFocusedId = chipId;
+          if (chipKind === 'ring') activeRing = activeRing === chipId ? null : chipId;
+          else if (chipKind === 'bracelet') activeBracelet = activeBracelet === chipId ? null : chipId;
+          else activeSet = activeSet === chipId ? null : chipId;
+          syncTryonUI();
+          return;
+        }
+        const addBtn = e.target.closest('[data-add]');
+        if (addBtn) {
+          addToCart(addBtn.dataset.add);
+        }
+      });
+
+      document.getElementById('bareResetBtn').addEventListener('click', () => {
+        if (tryonMode === 'hand') {
+          activeRing = null;
+          activeBracelet = null;
+        } else {
+          activeSet = null;
+        }
+        syncTryonUI();
+      });
+
+      document.getElementById('tryonAddBagBtn').addEventListener('click', () => {
+        const toAdd = [];
+        if (tryonMode === 'hand') {
+          if (activeRing) toAdd.push(activeRing);
+          if (activeBracelet) toAdd.push(activeBracelet);
+        } else if (activeSet) {
+          toAdd.push(activeSet);
+        }
+        if (!toAdd.length && lastFocusedId) toAdd.push(lastFocusedId);
+        if (!toAdd.length) {
+          showToast('Select a piece on the model first');
+          return;
+        }
+        toAdd.forEach((id) => addToCart(id, false));
+        showToast(`${toAdd.length} piece${toAdd.length > 1 ? 's' : ''} added to bag`);
+      });
+
+      // Hover zoom on model preview
+      function updateTryonZoom(clientX, clientY) {
+        const rect = tryonStage.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const x = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+        const y = Math.max(0, Math.min(100, ((clientY - rect.top) / rect.height) * 100));
+        tryonZoom.style.transformOrigin = `${x.toFixed(1)}% ${y.toFixed(1)}%`;
+      }
+      tryonStage.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        updateTryonZoom(e.clientX, e.clientY);
+        tryonStage.classList.add('is-zoomed');
+      });
+      tryonStage.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse' || !tryonStage.classList.contains('is-zoomed')) return;
+        updateTryonZoom(e.clientX, e.clientY);
+      });
+      tryonStage.addEventListener('pointerleave', () => {
+        tryonStage.classList.remove('is-zoomed');
+        tryonZoom.style.transformOrigin = '50% 45%';
+      });
+
+      // === 3. SHOPPING CART & VALIDATED CHECKOUT (CASH / CREDIT CARD) ===
+      const cartBackdrop = document.getElementById('cartBackdrop');
+      const cartBody = document.getElementById('cartBody');
+      const cartFoot = document.getElementById('cartFoot');
+      const drawerTotalText = document.getElementById('drawerTotalText');
+      const placeOrderBtn = document.getElementById('placeOrderBtn');
+
+      const cart = new Map(); // id -> qty
+      let paymentMethod = 'card'; // 'card' | 'cash'
+      let orderConfirmedRef = null;
+
+      function getCartTotals() {
+        let count = 0;
+        let total = 0;
+        cart.forEach((qty, id) => {
+          const p = PRODUCTS.find((item) => item.id === id);
+          if (p) {
+            count += qty;
+            total += p.price * qty;
+          }
+        });
+        return { count, total };
+      }
+
+      function updateLiveTotals() {
+        const { count, total } = getCartTotals();
+        liveTotalText.textContent = fmtMoney(total);
+        liveCountBadge.textContent = String(count);
+        drawerTotalText.textContent = fmtMoney(total);
+      }
+
+      function addToCart(id, notify = true) {
+        orderConfirmedRef = null;
+        cart.set(id, (cart.get(id) || 0) + 1);
+        updateLiveTotals();
+        renderCartDrawer();
+        if (notify) {
+          const p = PRODUCTS.find((item) => item.id === id);
+          if (p) showToast(`${p.name} added to bag`);
+        }
+      }
+
+      function luhnCheck(digits) {
+        let sum = 0;
+        let alt = false;
+        for (let i = digits.length - 1; i >= 0; i--) {
+          let n = parseInt(digits[i], 10);
+          if (alt) {
+            n *= 2;
+            if (n > 9) n -= 9;
+          }
+          sum += n;
+          alt = !alt;
+        }
+        return sum % 10 === 0;
+      }
+
+      function renderCartDrawer() {
+        const { count, total } = getCartTotals();
+        updateLiveTotals();
+
+        if (orderConfirmedRef) {
+          cartFoot.hidden = true;
+          cartBody.innerHTML = `
+            <div class="order-success">
+              <h3>Order Confirmed</h3>
+              <p>Thank you for choosing Sapheira.<br/>Reference: <strong>${orderConfirmedRef.ref}</strong><br/>Payment: <strong>${orderConfirmedRef.method}</strong> &middot; Total: <strong>${fmtMoney(orderConfirmedRef.total)}</strong></p>
+              <button type="button" class="btn-primary" id="continueShopBtn" style="margin-top:18px;padding:0 24px;">Continue Exploring</button>
+            </div>
+          `;
+          document.getElementById('continueShopBtn').addEventListener('click', () => {
+            orderConfirmedRef = null;
+            closeCart();
+          });
+          return;
+        }
+
+        if (count === 0) {
+          cartFoot.hidden = true;
+          cartBody.innerHTML = `<div class="cart-empty">Your Sapheira bag is currently empty.<br/>Add any ring, bracelet, or parure to continue.</div>`;
+          return;
+        }
+
+        cartFoot.hidden = false;
+        let itemsHtml = '';
+        cart.forEach((qty, id) => {
+          const p = PRODUCTS.find((item) => item.id === id);
+          if (!p) return;
+          itemsHtml += `
+            <div class="cart-item">
+              <div class="cart-item-thumb"><img src="${p.img}" alt="${p.name}" /></div>
+              <div>
+                <div class="cart-item-name">${p.name}</div>
+                <div class="cart-item-price">${fmtMoney(p.price)} each</div>
+              </div>
+              <div class="qty-controls">
+                <button type="button" class="qty-btn" data-qty-dec="${p.id}" aria-label="Decrease quantity">&minus;</button>
+                <span>${qty}</span>
+                <button type="button" class="qty-btn" data-qty-inc="${p.id}" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+          `;
+        });
+
+        const payFieldsHtml = paymentMethod === 'card'
+          ? `
+            <div class="field-group">
+              <label class="field-label" for="cardName">Cardholder Name</label>
+              <input class="field-input" id="cardName" type="text" placeholder="Elena Vance" autocomplete="cc-name" />
+              <span class="field-error" data-err="cardName"></span>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="cardNumber">Card Number</label>
+              <input class="field-input" id="cardNumber" type="text" inputmode="numeric" maxlength="19" placeholder="4532 0192 8374 1122" autocomplete="cc-number" />
+              <span class="field-error" data-err="cardNumber"></span>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label" for="cardExpiry">Expiry (MM/YY)</label>
+                <input class="field-input" id="cardExpiry" type="text" inputmode="numeric" maxlength="5" placeholder="08/28" autocomplete="cc-exp" />
+                <span class="field-error" data-err="cardExpiry"></span>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="cardCvv">CVV</label>
+                <input class="field-input" id="cardCvv" type="password" inputmode="numeric" maxlength="4" placeholder="123" autocomplete="cc-csc" />
+                <span class="field-error" data-err="cardCvv"></span>
+              </div>
+            </div>
+          `
+          : `
+            <div class="field-group">
+              <label class="field-label" for="cashName">Full Name</label>
+              <input class="field-input" id="cashName" type="text" placeholder="Elena Vance" autocomplete="name" />
+              <span class="field-error" data-err="cashName"></span>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="cashPhone">Phone Number</label>
+              <input class="field-input" id="cashPhone" type="tel" placeholder="+1 555 234 5678" autocomplete="tel" />
+              <span class="field-error" data-err="cashPhone"></span>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="cashAddress">Delivery Address</label>
+              <input class="field-input" id="cashAddress" type="text" placeholder="142 Fifth Avenue, Suite 4B" autocomplete="street-address" />
+              <span class="field-error" data-err="cashAddress"></span>
+            </div>
+          `;
+
+        cartBody.innerHTML = `
+          <div>${itemsHtml}</div>
+          <div class="checkout-box">
+            <span class="field-label">Payment Method</span>
+            <div class="pay-methods">
+              <button type="button" class="pay-option ${paymentMethod === 'card' ? 'is-active' : ''}" data-pay="card">
+                <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                <span>Credit Card</span>
+              </button>
+              <button type="button" class="pay-option ${paymentMethod === 'cash' ? 'is-active' : ''}" data-pay="cash">
+                <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+                <span>Cash</span>
+              </button>
+            </div>
+            <form id="checkoutForm" novalidate>${payFieldsHtml}</form>
+          </div>
+        `;
+
+        // Auto-format card number & expiry
+        const numInput = document.getElementById('cardNumber');
+        if (numInput) {
+          numInput.addEventListener('input', () => {
+            const digits = numInput.value.replace(/\D/g, '').slice(0, 16);
+            numInput.value = digits.replace(/(.{4})/g, '$1 ').trim();
+          });
+        }
+        const expInput = document.getElementById('cardExpiry');
+        if (expInput) {
+          expInput.addEventListener('input', () => {
+            const d = expInput.value.replace(/\D/g, '').slice(0, 4);
+            expInput.value = d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d;
+          });
+        }
+      }
+
+      function setFieldErr(id, msg) {
+        const inp = document.getElementById(id);
+        const err = cartBody.querySelector(`[data-err="${id}"]`);
+        if (inp) inp.classList.toggle('is-invalid', Boolean(msg));
+        if (err) err.textContent = msg || '';
+      }
+
+      function validateCheckout() {
+        let valid = true;
+        if (paymentMethod === 'card') {
+          const name = (document.getElementById('cardName')?.value || '').trim();
+          const num = (document.getElementById('cardNumber')?.value || '').replace(/\s+/g, '');
+          const exp = (document.getElementById('cardExpiry')?.value || '').trim();
+          const cvv = (document.getElementById('cardCvv')?.value || '').trim();
+
+          if (!/^[a-zA-Z\s'.-]{2,}$/.test(name)) {
+            setFieldErr('cardName', 'Enter the cardholder name (letters only).');
+            valid = false;
+          } else setFieldErr('cardName', '');
+
+          if (!/^\d{13,16}$/.test(num) || !luhnCheck(num)) {
+            setFieldErr('cardNumber', 'Enter a valid card number.');
+            valid = false;
+          } else setFieldErr('cardNumber', '');
+
+          const expMatch = exp.match(/^(0[1-9]|1[0-2])\/(\d{2})$/);
+          if (!expMatch) {
+            setFieldErr('cardExpiry', 'Use MM/YY format.');
+            valid = false;
+          } else {
+            const mm = parseInt(expMatch[1], 10);
+            const yy = 2000 + parseInt(expMatch[2], 10);
+            const now = new Date();
+            const curYm = now.getFullYear() * 12 + (now.getMonth() + 1);
+            if (yy * 12 + mm < curYm) {
+              setFieldErr('cardExpiry', 'Card has expired.');
+              valid = false;
+            } else setFieldErr('cardExpiry', '');
+          }
+
+          if (!/^\d{3,4}$/.test(cvv)) {
+            setFieldErr('cardCvv', 'Enter 3 or 4 digits.');
+            valid = false;
+          } else setFieldErr('cardCvv', '');
+        } else {
+          const name = (document.getElementById('cashName')?.value || '').trim();
+          const phone = (document.getElementById('cashPhone')?.value || '').replace(/[\s()-]/g, '');
+          const addr = (document.getElementById('cashAddress')?.value || '').trim();
+
+          if (name.length < 2) {
+            setFieldErr('cashName', 'Enter your full name.');
+            valid = false;
+          } else setFieldErr('cashName', '');
+
+          if (!/^\+?\d{7,15}$/.test(phone)) {
+            setFieldErr('cashPhone', 'Enter a valid phone number (7–15 digits).');
+            valid = false;
+          } else setFieldErr('cashPhone', '');
+
+          if (addr.length < 6) {
+            setFieldErr('cashAddress', 'Enter your delivery address.');
+            valid = false;
+          } else setFieldErr('cashAddress', '');
+        }
+        return valid;
+      }
+
+      cartBody.addEventListener('click', (e) => {
+        const inc = e.target.closest('[data-qty-inc]');
+        if (inc) {
+          const id = inc.dataset.qtyInc;
+          cart.set(id, (cart.get(id) || 0) + 1);
+          renderCartDrawer();
+          return;
+        }
+        const dec = e.target.closest('[data-qty-dec]');
+        if (dec) {
+          const id = dec.dataset.qtyDec;
+          const next = (cart.get(id) || 1) - 1;
+          if (next <= 0) cart.delete(id);
+          else cart.set(id, next);
+          renderCartDrawer();
+          return;
+        }
+        const payBtn = e.target.closest('[data-pay]');
+        if (payBtn) {
+          paymentMethod = payBtn.dataset.pay;
+          renderCartDrawer();
+        }
+      });
+
+      placeOrderBtn.addEventListener('click', () => {
+        if (!validateCheckout()) return;
+        const { total } = getCartTotals();
+        orderConfirmedRef = {
+          ref: 'SPH-' + Math.floor(100000 + Math.random() * 900000),
+          method: paymentMethod === 'card' ? 'Credit Card' : 'Cash on Delivery',
+          total
+        };
+        cart.clear();
+        renderCartDrawer();
+      });
+
+      function openCart() {
+        renderCartDrawer();
+        cartBackdrop.classList.add('is-open');
+        cartBackdrop.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeCart() {
+        cartBackdrop.classList.remove('is-open');
+        cartBackdrop.setAttribute('aria-hidden', 'true');
+      }
+
+      document.getElementById('openBagBtn').addEventListener('click', openCart);
+      document.getElementById('navBagBtn').addEventListener('click', openCart);
+      document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+      cartBackdrop.addEventListener('click', (e) => {
+        if (e.target === cartBackdrop) closeCart();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeTryon();
+          closeCart();
+        }
       });
 
       document.querySelectorAll('a[href="#"]').forEach((a) => {
         a.addEventListener('click', (e) => e.preventDefault());
       });
+
+      updateLiveTotals();
     })();
   </script>
 </body>
