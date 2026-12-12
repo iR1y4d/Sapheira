@@ -1198,7 +1198,7 @@
           el.style.clipPath = 'none';
         });
         document.getElementById('colCentrePhoto').style.opacity = '1';
-        document.getElementById('heroAthlete').style.transform = 'translateY(0)';
+        // document.getElementById('heroAthlete').style.transform = 'translateY(0)';
       }
 
       // 6s failsafe
@@ -1234,14 +1234,14 @@
         const u = getUnit();
         const isMob = window.innerWidth <= 820;
         const startY = (isMob ? -150 : -236) * u;
-        heroAthlete.style.transform = `translateY(${startY}px)`;
+        // heroAthlete.style.transform = `translateY(${startY}px)`;
 
         // 0 ms: Athlete strip reveal
-        stripReveal(heroAthlete, 650, isMob ? 50 : 83, isMob ? 90 : 98, [0.3, 0, 0.2, 1]);
+        stripReveal(heroAthlete, 1000, isMob ? 50 : 83, isMob ? 90 : 98, [0.3, 0, 0.2, 1]);
 
         // 1020 ms: Athlete slides down
         heroAthlete.animate(
-          [{ transform: `translateY(${startY}px)` }, { transform: 'translateY(0)' }],
+          // [{ transform: `translateY(${startY}px)` }, { transform: 'translateY(0)' }],
           { duration: 620, delay: 1020, easing: 'cubic-bezier(0.3, 0, 0.15, 1)', fill: 'forwards' }
         );
 
