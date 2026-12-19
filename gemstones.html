@@ -190,17 +190,33 @@
       max-width: 560px;
     }
 
-    /* Live Bag Summary Pill — shows total price without opening cart */
+    /* Sticky Live Bag Summary Pill — stays visible while scrolling */
     .bag-summary-btn {
+      position: fixed;
+      right: 28px;
+      bottom: 24px;
+      z-index: 35;
       display: inline-flex;
       align-items: center;
       gap: 14px;
       padding: 13px 22px;
       border-radius: 999px;
-      background: var(--dark);
+      background: rgba(2, 6, 16, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       color: #fff;
-      box-shadow: 0 14px 30px rgba(7, 13, 28, 0.16);
+      box-shadow: 0 18px 40px rgba(7, 13, 28, 0.28);
       transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    @media (max-width: 820px) {
+      .bag-summary-btn {
+        right: 16px;
+        bottom: 16px;
+        padding: 11px 16px;
+        gap: 10px;
+      }
     }
 
     .bag-summary-btn:hover {
@@ -428,6 +444,69 @@
       color: var(--ink);
     }
 
+    .discount-badge {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      z-index: 4;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #fff;
+      pointer-events: none;
+    }
+
+    .stock-badge-card {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      z-index: 4;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(153, 27, 51, 0.92);
+      color: #fff;
+      pointer-events: none;
+    }
+
+    .stock-badge-card--low {
+      background: rgba(233, 237, 245, 0.92);
+      color: var(--ink);
+    }
+
+    .add-bag-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      background: rgba(7, 13, 28, 0.06);
+      color: var(--muted);
+      border-color: rgba(7, 13, 28, 0.14);
+    }
+
+    .add-bag-btn:disabled:hover {
+      background: rgba(7, 13, 28, 0.06);
+      color: var(--muted);
+      border-color: rgba(7, 13, 28, 0.14);
+    }
+
+    .product-price-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .product-price-old {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
     .product-price {
       font-size: 18px;
       font-weight: 700;
@@ -438,7 +517,47 @@
     .product-meta {
       font-size: 13px;
       color: var(--muted);
-      margin-bottom: 16px;
+      margin-bottom: 12px;
+    }
+
+    /* Size Selector Pills on Product Card */
+    .size-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .size-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .size-pill {
+      min-width: 30px;
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(7, 13, 28, 0.16);
+      background: #fff;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .size-pill:hover {
+      border-color: var(--accent);
+    }
+
+    .size-pill.is-active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
     }
 
     .add-bag-btn {
@@ -1006,7 +1125,7 @@
     .demo-toast {
       position: fixed;
       left: 50%;
-      bottom: 24px;
+      bottom: 92px;
       transform: translate(-50%, 12px);
       padding: 10px 22px;
       border-radius: 999px;
@@ -1090,6 +1209,12 @@
           <path d="M9 7V5a3 3 0 0 1 6 0v2" />
         </svg>
       </button>
+      <a href="dashboard.html" class="nav-icon-btn" aria-label="Admin Dashboard" title="Admin Login / Dashboard">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M5 20a7 7 0 0 1 14 0" />
+        </svg>
+      </a>
     </div>
   </nav>
 
@@ -1119,12 +1244,12 @@
 
     <div class="filter-bar">
       <div class="filter-pills" role="tablist" aria-label="Category filter">
-        <button type="button" class="filter-pill is-active" data-filter="all">All Pieces (9)</button>
-        <button type="button" class="filter-pill" data-filter="ring">Rings (4)</button>
-        <button type="button" class="filter-pill" data-filter="bracelet">Bracelets (2)</button>
-        <button type="button" class="filter-pill" data-filter="set">Necklace &amp; Earrings (3)</button>
+        <button type="button" class="filter-pill is-active" data-filter="all" id="filterAll">All Pieces (0)</button>
+        <button type="button" class="filter-pill" data-filter="ring" id="filterRing">Rings (0)</button>
+        <button type="button" class="filter-pill" data-filter="bracelet" id="filterBracelet">Bracelets (0)</button>
+        <button type="button" class="filter-pill" data-filter="set" id="filterSet">Necklace &amp; Earrings (0)</button>
       </div>
-      <span class="filter-note">Click the eye icon on any card to open virtual try-on</span>
+      <span class="filter-note">Select a size on any card, or click the eye icon for virtual try-on</span>
     </div>
 
     <section class="product-grid" id="productGrid" aria-label="All jewellery products"></section>
@@ -1136,25 +1261,17 @@
       <div class="tryon-stage" id="tryonStage">
         <span class="tryon-zoom-badge">Hover model to zoom</span>
         <div class="tryon-zoom" id="tryonZoom">
-          <!-- Hand + Wrist Model -->
+          <!-- Hand + Wrist Model (populated dynamically from SapheiraStore) -->
           <div class="model-canvas" id="handCanvas">
             <img class="model-layer" src="./assests/handBare.webp" alt="Bare hand model" />
-            <img class="model-layer model-layer--ring" data-ring-layer="blue" src="./assests/hand.webp" alt="Hand wearing Royal Blue Sapphire" />
-            <img class="model-layer model-layer--ring" data-ring-layer="red" src="./assests/hand_red.webp" alt="Hand wearing Crimson Ruby" />
-            <img class="model-layer model-layer--ring" data-ring-layer="crystal" src="./assests/hand_crystal ring.webp" alt="Hand wearing Brilliant Solitaire" />
-            <img class="model-layer model-layer--ring" data-ring-layer="golden" src="./assests/hand_crystal golden ring.webp" alt="Hand wearing Aurelia Pear" />
-            <div class="wrist-crop">
-              <img class="model-layer model-layer--bracelet" data-bracelet-layer="crystal-b" src="./assests/hand_crystal bracelet.webp" alt="Wrist wearing Multi-Cut Tennis" />
-              <img class="model-layer model-layer--bracelet" data-bracelet-layer="silver-b" src="./assests/hand_selver bracelet.webp" alt="Wrist wearing Pavé Link" />
-            </div>
+            <div id="ringLayersWrap"></div>
+            <div class="wrist-crop" id="braceletLayersWrap"></div>
           </div>
 
-          <!-- Neck & Ear Model -->
+          <!-- Neck & Ear Model (populated dynamically from SapheiraStore) -->
           <div class="model-canvas model-canvas--neck" id="neckCanvas" hidden>
             <img class="model-layer" src="./assests/bare model.webp" alt="Bare neck and ear model" />
-            <img class="model-layer model-layer--neckset" data-set-layer="set1" src="./assests/model for Necklace & Earrings Set 1.webp" alt="Model wearing Rosé Halo Parure" />
-            <img class="model-layer model-layer--neckset" data-set-layer="set2" src="./assests/model for Necklace & Earrings Set 2.webp" alt="Model wearing Celeste Marquise Set" />
-            <img class="model-layer model-layer--neckset" data-set-layer="set3" src="./assests/model for Necklace & Earrings Set 3.webp" alt="Model wearing Aurelia Scroll Set" />
+            <div id="setLayersWrap"></div>
           </div>
         </div>
       </div>
@@ -1185,6 +1302,11 @@
           <div class="tryon-chip-list" id="setChips"></div>
         </div>
 
+        <div id="tryonSizeBlock" hidden>
+          <p class="tryon-group-title" id="tryonSizeTitle">Select Size</p>
+          <div class="tryon-chip-list" id="tryonSizeChips"></div>
+        </div>
+
         <div class="tryon-actions">
           <button type="button" class="btn-ghost" id="bareResetBtn">Bare Model</button>
           <button type="button" class="btn-primary" id="tryonAddBagBtn">Add Selected to Bag</button>
@@ -1193,97 +1315,134 @@
     </div>
   </div>
 
-  <!-- Cart & Checkout Drawer -->
-  <div class="cart-backdrop" id="cartBackdrop" aria-hidden="true">
-    <aside class="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping Bag and Checkout">
-      <div class="cart-head">
-        <h2>Your Bag</h2>
-        <button type="button" class="close-btn" id="closeCartBtn" aria-label="Close bag">&times;</button>
-      </div>
-
-      <div class="cart-body" id="cartBody"></div>
-
-      <div class="cart-foot" id="cartFoot">
-        <div class="cart-total-row">
-          <span>Total</span>
-          <span id="drawerTotalText">$0</span>
-        </div>
-        <button type="button" class="btn-primary" id="placeOrderBtn" style="width:100%;">Complete Order</button>
-      </div>
-    </aside>
-  </div>
-
   <div class="demo-toast" id="demoToast" role="status" aria-live="polite"></div>
 
+  <script src="./store.js"></script>
+  <script src="./bag.js"></script>
   <script>
     (function () {
       'use strict';
 
-      const PRODUCTS = [
-        { id: 'blue', kind: 'ring', name: 'Royal Blue Sapphire', meta: 'Oval Solitaire · Platinum', price: 4850, img: './assests/ring.webp' },
-        { id: 'red', kind: 'ring', name: 'Crimson Ruby', meta: 'Oval Solitaire · Platinum', price: 5200, img: './assests/ring_red.webp' },
-        { id: 'crystal', kind: 'ring', name: 'Brilliant Solitaire', meta: 'Six-Prong Diamond · Platinum', price: 4400, img: './assests/crystal ring.webp' },
-        { id: 'golden', kind: 'ring', name: 'Aurelia Pear', meta: 'Marquise Crown · 18k Gold', price: 4950, img: './assests/crystal golden ring.webp' },
-        { id: 'crystal-b', kind: 'bracelet', name: 'Multi-Cut Tennis', meta: 'Mixed Diamonds · Platinum', price: 3600, img: './assests/crystal bracelet.webp' },
-        { id: 'silver-b', kind: 'bracelet', name: 'Pav\u00e9 Link', meta: 'Interwoven Chain · White Gold', price: 2950, img: './assests/selver bracelet.webp' },
-        { id: 'set1', kind: 'set', name: 'Ros\u00e9 Halo Parure', meta: 'Rose-Tinted Crystal · Necklace & Drop Earrings', price: 6800, img: './assests/Necklace & Earrings Set 1.webp' },
-        { id: 'set2', kind: 'set', name: 'Celeste Marquise Set', meta: 'Floral Diamond Cluster · Necklace & Earrings', price: 7400, img: './assests/Necklace & Earrings Set 2.webp' },
-        { id: 'set3', kind: 'set', name: 'Aurelia Scroll Set', meta: '18k Gold Filigree · Necklace & Earrings', price: 6200, img: './assests/Necklace & Earrings Set 3.webp' }
-      ];
+      const Store = window.SapheiraStore;
+      const fmtMoney = Store.fmtMoney;
+      const esc = Store.escapeHtml;
 
-      const fmtMoney = (n) => '$' + n.toLocaleString('en-US');
+      let PRODUCTS = Store.getProducts();
+      let activeFilter = 'all';
+      const selectedSizes = {}; // productId -> chosen size
+
+      function getSelectedSize(p) {
+        const sizes = Array.isArray(p.sizes) && p.sizes.length ? p.sizes : Store.defaultSizesForKind(p.kind);
+        if (!selectedSizes[p.id] || !sizes.includes(selectedSizes[p.id])) {
+          selectedSizes[p.id] = sizes[0];
+        }
+        return selectedSizes[p.id];
+      }
 
       const productGrid = document.getElementById('productGrid');
       const liveTotalText = document.getElementById('liveTotalText');
       const liveCountBadge = document.getElementById('liveCountBadge');
       const demoToast = document.getElementById('demoToast');
+      const ringLayersWrap = document.getElementById('ringLayersWrap');
+      const braceletLayersWrap = document.getElementById('braceletLayersWrap');
+      const setLayersWrap = document.getElementById('setLayersWrap');
+      const tryonSizeBlock = document.getElementById('tryonSizeBlock');
+      const tryonSizeTitle = document.getElementById('tryonSizeTitle');
+      const tryonSizeChips = document.getElementById('tryonSizeChips');
 
       let toastTimer = 0;
       function showToast(msg) {
         demoToast.textContent = msg;
         demoToast.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => demoToast.classList.remove('show'), 1900);
+        toastTimer = setTimeout(() => demoToast.classList.remove('show'), 2000);
+      }
+
+      function updateFilterCounts() {
+        const counts = { all: PRODUCTS.length, ring: 0, bracelet: 0, set: 0 };
+        PRODUCTS.forEach((p) => {
+          if (counts[p.kind] !== undefined) counts[p.kind] += 1;
+        });
+        document.getElementById('filterAll').textContent = `All Pieces (${counts.all})`;
+        document.getElementById('filterRing').textContent = `Rings (${counts.ring})`;
+        document.getElementById('filterBracelet').textContent = `Bracelets (${counts.bracelet})`;
+        document.getElementById('filterSet').textContent = `Necklace & Earrings (${counts.set})`;
       }
 
       // === 1. RENDER PRODUCT GRID (No model shown initially) ===
       function renderProducts() {
         const kindLabel = { ring: 'Ring', bracelet: 'Bracelet', set: 'Necklace & Earrings' };
-        productGrid.innerHTML = PRODUCTS.map((p) => `
-          <article class="product-card" data-kind="${p.kind}">
-            <div class="product-stage" data-tryon="${p.id}">
-              <span class="product-cat-tag">${kindLabel[p.kind]}</span>
-              <button type="button" class="tryon-icon-btn" data-tryon="${p.id}" aria-label="Try ${p.name} on model" title="Preview on model">
+        updateFilterCounts();
+
+        productGrid.innerHTML = PRODUCTS.map((p) => {
+          const finalPrice = Store.getFinalPrice(p);
+          const hasDiscount = Number(p.discount) > 0;
+          const sizes = Array.isArray(p.sizes) && p.sizes.length ? p.sizes : Store.defaultSizesForKind(p.kind);
+          const curSize = getSelectedSize(p);
+          const hiddenAttr = activeFilter !== 'all' && p.kind !== activeFilter ? 'hidden' : '';
+
+          const tryonBtn = p.modelImg
+            ? `<button type="button" class="tryon-icon-btn" data-tryon="${esc(p.id)}" aria-label="Try ${esc(p.name)} on model" title="Preview on model">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
                   <circle cx="12" cy="12" r="3" />
                 </svg>
                 <span>Try On</span>
-              </button>
-              <img src="${p.img}" alt="${p.name}" />
-            </div>
-            <div class="product-info">
-              <div class="product-title-row">
-                <h2 class="product-name">${p.name}</h2>
-                <span class="product-price">${fmtMoney(p.price)}</span>
+              </button>`
+            : '';
+
+          const discountBadge = hasDiscount
+            ? `<span class="discount-badge">-${Math.round(Number(p.discount))}%</span>`
+            : '';
+
+          const stock = Math.max(0, Math.floor(Number(p.stock) || 0));
+          const isOut = stock === 0;
+          const stockBadge = isOut
+            ? '<span class="stock-badge-card">Sold Out</span>'
+            : (stock <= 3 ? `<span class="stock-badge-card stock-badge-card--low">Only ${stock} left</span>` : '');
+
+          const priceHtml = hasDiscount
+            ? `<span class="product-price-wrap"><span class="product-price-old">${fmtMoney(p.price)}</span><span class="product-price">${fmtMoney(finalPrice)}</span></span>`
+            : `<span class="product-price">${fmtMoney(finalPrice)}</span>`;
+
+          const sizePillsHtml = sizes.map((sz) =>
+            `<button type="button" class="size-pill ${sz === curSize ? 'is-active' : ''}" data-size-prod="${esc(p.id)}" data-size-val="${esc(sz)}" aria-pressed="${sz === curSize}">${esc(sz)}</button>`
+          ).join('');
+
+          return `
+            <article class="product-card" data-kind="${esc(p.kind)}" ${hiddenAttr}>
+              <div class="product-stage" ${p.modelImg ? `data-tryon="${esc(p.id)}"` : ''}>
+                <span class="product-cat-tag">${kindLabel[p.kind] || 'Piece'}</span>
+                ${tryonBtn}
+                ${discountBadge}
+                ${stockBadge}
+                <img src="${esc(p.img)}" alt="${esc(p.name)}" />
               </div>
-              <p class="product-meta">${p.meta}</p>
-              <button type="button" class="add-bag-btn" data-add="${p.id}">Add to Bag</button>
-            </div>
-          </article>
-        `).join('');
+              <div class="product-info">
+                <div class="product-title-row">
+                  <h2 class="product-name">${esc(p.name)}</h2>
+                  ${priceHtml}
+                </div>
+                <p class="product-meta">${esc(p.meta)}</p>
+                <div class="size-row" role="group" aria-label="Select size for ${esc(p.name)}">
+                  <span class="size-label">Size</span>
+                  ${sizePillsHtml}
+                </div>
+                <button type="button" class="add-bag-btn" data-add="${esc(p.id)}" ${isOut ? 'disabled' : ''}>${isOut ? 'Out of Stock' : 'Add to Bag'}</button>
+              </div>
+            </article>
+          `;
+        }).join('');
       }
-      renderProducts();
 
       // Category filtering
       const filterPills = Array.from(document.querySelectorAll('.filter-pill'));
-      const productCards = Array.from(document.querySelectorAll('.product-card'));
       filterPills.forEach((pill) => {
         pill.addEventListener('click', () => {
-          const f = pill.dataset.filter;
+          activeFilter = pill.dataset.filter;
           filterPills.forEach((p) => p.classList.toggle('is-active', p === pill));
-          productCards.forEach((c) => {
-            c.hidden = f !== 'all' && c.dataset.kind !== f;
+          document.querySelectorAll('.product-card').forEach((c) => {
+            c.hidden = activeFilter !== 'all' && c.dataset.kind !== activeFilter;
           });
         });
       });
@@ -1307,17 +1466,47 @@
       let activeSet = null;
       let lastFocusedId = null;
 
-      function buildChips() {
+      function buildModelLayersAndChips() {
+        const rings = PRODUCTS.filter((p) => p.kind === 'ring' && p.modelImg);
+        const bracelets = PRODUCTS.filter((p) => p.kind === 'bracelet' && p.modelImg);
+        const sets = PRODUCTS.filter((p) => p.kind === 'set' && p.modelImg);
+
+        ringLayersWrap.innerHTML = rings.map((p) =>
+          `<img class="model-layer model-layer--ring" data-ring-layer="${esc(p.id)}" src="${esc(p.modelImg)}" alt="Hand wearing ${esc(p.name)}" />`
+        ).join('');
+        braceletLayersWrap.innerHTML = bracelets.map((p) =>
+          `<img class="model-layer model-layer--bracelet" data-bracelet-layer="${esc(p.id)}" src="${esc(p.modelImg)}" alt="Wrist wearing ${esc(p.name)}" />`
+        ).join('');
+        setLayersWrap.innerHTML = sets.map((p) =>
+          `<img class="model-layer model-layer--neckset" data-set-layer="${esc(p.id)}" src="${esc(p.modelImg)}" alt="Model wearing ${esc(p.name)}" />`
+        ).join('');
+
         const makeChips = (list, container, kind) => {
-          container.innerHTML = list.map((p) =>
-            `<button type="button" class="tryon-chip" data-chip-kind="${kind}" data-chip-id="${p.id}">${p.name}</button>`
-          ).join('');
+          container.innerHTML = list.length
+            ? list.map((p) =>
+                `<button type="button" class="tryon-chip" data-chip-kind="${kind}" data-chip-id="${esc(p.id)}">${esc(p.name)}</button>`
+              ).join('')
+            : '<span style="font-size:12px;color:var(--muted);">No model previews available</span>';
         };
-        makeChips(PRODUCTS.filter((p) => p.kind === 'ring'), ringChipsEl, 'ring');
-        makeChips(PRODUCTS.filter((p) => p.kind === 'bracelet'), braceletChipsEl, 'bracelet');
-        makeChips(PRODUCTS.filter((p) => p.kind === 'set'), setChipsEl, 'set');
+        makeChips(rings, ringChipsEl, 'ring');
+        makeChips(bracelets, braceletChipsEl, 'bracelet');
+        makeChips(sets, setChipsEl, 'set');
       }
-      buildChips();
+
+      function renderTryonSizeSelector() {
+        const prod = PRODUCTS.find((p) => p.id === lastFocusedId);
+        if (!prod) {
+          tryonSizeBlock.hidden = true;
+          return;
+        }
+        const sizes = Array.isArray(prod.sizes) && prod.sizes.length ? prod.sizes : Store.defaultSizesForKind(prod.kind);
+        const curSize = getSelectedSize(prod);
+        tryonSizeBlock.hidden = false;
+        tryonSizeTitle.textContent = `Size for ${prod.name}`;
+        tryonSizeChips.innerHTML = sizes.map((sz) =>
+          `<button type="button" class="tryon-chip ${sz === curSize ? 'is-active' : ''}" data-tryon-size="${esc(sz)}" data-tryon-size-prod="${esc(prod.id)}">${esc(sz)}</button>`
+        ).join('');
+      }
 
       function syncTryonUI() {
         const isHand = tryonMode === 'hand';
@@ -1339,7 +1528,7 @@
           el.classList.toggle('is-worn', el.dataset.setLayer === activeSet);
         });
 
-        document.querySelectorAll('.tryon-chip').forEach((chip) => {
+        document.querySelectorAll('[data-chip-kind]').forEach((chip) => {
           const { chipKind, chipId } = chip.dataset;
           const on =
             (chipKind === 'ring' && chipId === activeRing) ||
@@ -1347,11 +1536,13 @@
             (chipKind === 'set' && chipId === activeSet);
           chip.classList.toggle('is-active', on);
         });
+
+        renderTryonSizeSelector();
       }
 
       function openTryonFor(productId) {
         const prod = PRODUCTS.find((p) => p.id === productId);
-        if (!prod) return;
+        if (!prod || !prod.modelImg) return;
         lastFocusedId = prod.id;
         if (prod.kind === 'set') {
           tryonMode = 'neck';
@@ -1386,13 +1577,34 @@
         });
       });
 
+      function setProductSize(prodId, sizeVal) {
+        selectedSizes[prodId] = sizeVal;
+        document.querySelectorAll(`[data-size-prod="${CSS.escape(prodId)}"]`).forEach((btn) => {
+          const on = btn.dataset.sizeVal === sizeVal;
+          btn.classList.toggle('is-active', on);
+          btn.setAttribute('aria-pressed', String(on));
+        });
+        renderTryonSizeSelector();
+      }
+
       document.addEventListener('click', (e) => {
+        const sizeBtn = e.target.closest('[data-size-prod]');
+        if (sizeBtn) {
+          e.stopPropagation();
+          setProductSize(sizeBtn.dataset.sizeProd, sizeBtn.dataset.sizeVal);
+          return;
+        }
+        const tryonSizeBtn = e.target.closest('[data-tryon-size]');
+        if (tryonSizeBtn) {
+          setProductSize(tryonSizeBtn.dataset.tryonSizeProd, tryonSizeBtn.dataset.tryonSize);
+          return;
+        }
         const tryBtn = e.target.closest('[data-tryon]');
         if (tryBtn) {
           openTryonFor(tryBtn.dataset.tryon);
           return;
         }
-        const chip = e.target.closest('.tryon-chip');
+        const chip = e.target.closest('[data-chip-kind]');
         if (chip) {
           const { chipKind, chipId } = chip.dataset;
           lastFocusedId = chipId;
@@ -1431,8 +1643,15 @@
           showToast('Select a piece on the model first');
           return;
         }
-        toAdd.forEach((id) => addToCart(id, false));
-        showToast(`${toAdd.length} piece${toAdd.length > 1 ? 's' : ''} added to bag`);
+        let addedCount = 0;
+        toAdd.forEach((id) => {
+          if (addToCart(id, false)) addedCount += 1;
+        });
+        if (addedCount === 0) {
+          showToast('Selected piece is out of stock');
+        } else {
+          showToast(`${addedCount} piece${addedCount > 1 ? 's' : ''} added to bag`);
+        }
       });
 
       // Hover zoom on model preview
@@ -1457,320 +1676,76 @@
         tryonZoom.style.transformOrigin = '50% 45%';
       });
 
-      // === 3. SHOPPING CART & VALIDATED CHECKOUT (CASH / CREDIT CARD) ===
-      const cartBackdrop = document.getElementById('cartBackdrop');
-      const cartBody = document.getElementById('cartBody');
-      const cartFoot = document.getElementById('cartFoot');
-      const drawerTotalText = document.getElementById('drawerTotalText');
-      const placeOrderBtn = document.getElementById('placeOrderBtn');
-
-      const cart = new Map(); // id -> qty
-      let paymentMethod = 'card'; // 'card' | 'cash'
-      let orderConfirmedRef = null;
-
-      function getCartTotals() {
-        let count = 0;
-        let total = 0;
-        cart.forEach((qty, id) => {
-          const p = PRODUCTS.find((item) => item.id === id);
-          if (p) {
-            count += qty;
-            total += p.price * qty;
-          }
-        });
-        return { count, total };
-      }
-
+      // === 3. SHARED SHOPPING BAG (via ./bag.js & localStorage) ===
       function updateLiveTotals() {
-        const { count, total } = getCartTotals();
-        liveTotalText.textContent = fmtMoney(total);
-        liveCountBadge.textContent = String(count);
-        drawerTotalText.textContent = fmtMoney(total);
+        if (window.SapheiraBag) {
+          window.SapheiraBag.syncTotals();
+        } else {
+          const { count, total } = Store.getCartTotals(PRODUCTS);
+          liveTotalText.textContent = fmtMoney(total);
+          liveCountBadge.textContent = String(count);
+        }
       }
 
       function addToCart(id, notify = true) {
-        orderConfirmedRef = null;
-        cart.set(id, (cart.get(id) || 0) + 1);
-        updateLiveTotals();
-        renderCartDrawer();
-        if (notify) {
-          const p = PRODUCTS.find((item) => item.id === id);
-          if (p) showToast(`${p.name} added to bag`);
+        const p = PRODUCTS.find((item) => item.id === id);
+        if (!p) return false;
+        const stock = Math.max(0, Math.floor(Number(p.stock) || 0));
+        const inBag = Store.getCartQtyForProduct(id);
+        if (stock <= 0) {
+          if (notify) showToast(`${p.name} is currently out of stock`);
+          return false;
         }
-      }
-
-      function luhnCheck(digits) {
-        let sum = 0;
-        let alt = false;
-        for (let i = digits.length - 1; i >= 0; i--) {
-          let n = parseInt(digits[i], 10);
-          if (alt) {
-            n *= 2;
-            if (n > 9) n -= 9;
+        if (inBag >= stock) {
+          if (notify) showToast(`Only ${stock} of ${p.name} available in stock`);
+          return false;
+        }
+        const size = getSelectedSize(p);
+        if (window.SapheiraBag) {
+          const ok = window.SapheiraBag.add(id, size, false);
+          if (!ok) {
+            if (notify) showToast(`Only ${stock} of ${p.name} available in stock`);
+            return false;
           }
-          sum += n;
-          alt = !alt;
-        }
-        return sum % 10 === 0;
-      }
-
-      function renderCartDrawer() {
-        const { count, total } = getCartTotals();
-        updateLiveTotals();
-
-        if (orderConfirmedRef) {
-          cartFoot.hidden = true;
-          cartBody.innerHTML = `
-            <div class="order-success">
-              <h3>Order Confirmed</h3>
-              <p>Thank you for choosing Sapheira.<br/>Reference: <strong>${orderConfirmedRef.ref}</strong><br/>Payment: <strong>${orderConfirmedRef.method}</strong> &middot; Total: <strong>${fmtMoney(orderConfirmedRef.total)}</strong></p>
-              <button type="button" class="btn-primary" id="continueShopBtn" style="margin-top:18px;padding:0 24px;">Continue Exploring</button>
-            </div>
-          `;
-          document.getElementById('continueShopBtn').addEventListener('click', () => {
-            orderConfirmedRef = null;
-            closeCart();
-          });
-          return;
-        }
-
-        if (count === 0) {
-          cartFoot.hidden = true;
-          cartBody.innerHTML = `<div class="cart-empty">Your Sapheira bag is currently empty.<br/>Add any ring, bracelet, or parure to continue.</div>`;
-          return;
-        }
-
-        cartFoot.hidden = false;
-        let itemsHtml = '';
-        cart.forEach((qty, id) => {
-          const p = PRODUCTS.find((item) => item.id === id);
-          if (!p) return;
-          itemsHtml += `
-            <div class="cart-item">
-              <div class="cart-item-thumb"><img src="${p.img}" alt="${p.name}" /></div>
-              <div>
-                <div class="cart-item-name">${p.name}</div>
-                <div class="cart-item-price">${fmtMoney(p.price)} each</div>
-              </div>
-              <div class="qty-controls">
-                <button type="button" class="qty-btn" data-qty-dec="${p.id}" aria-label="Decrease quantity">&minus;</button>
-                <span>${qty}</span>
-                <button type="button" class="qty-btn" data-qty-inc="${p.id}" aria-label="Increase quantity">+</button>
-              </div>
-            </div>
-          `;
-        });
-
-        const payFieldsHtml = paymentMethod === 'card'
-          ? `
-            <div class="field-group">
-              <label class="field-label" for="cardName">Cardholder Name</label>
-              <input class="field-input" id="cardName" type="text" placeholder="Elena Vance" autocomplete="cc-name" />
-              <span class="field-error" data-err="cardName"></span>
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="cardNumber">Card Number</label>
-              <input class="field-input" id="cardNumber" type="text" inputmode="numeric" maxlength="19" placeholder="4532 0192 8374 1122" autocomplete="cc-number" />
-              <span class="field-error" data-err="cardNumber"></span>
-            </div>
-            <div class="field-row">
-              <div class="field-group">
-                <label class="field-label" for="cardExpiry">Expiry (MM/YY)</label>
-                <input class="field-input" id="cardExpiry" type="text" inputmode="numeric" maxlength="5" placeholder="08/28" autocomplete="cc-exp" />
-                <span class="field-error" data-err="cardExpiry"></span>
-              </div>
-              <div class="field-group">
-                <label class="field-label" for="cardCvv">CVV</label>
-                <input class="field-input" id="cardCvv" type="password" inputmode="numeric" maxlength="4" placeholder="123" autocomplete="cc-csc" />
-                <span class="field-error" data-err="cardCvv"></span>
-              </div>
-            </div>
-          `
-          : `
-            <div class="field-group">
-              <label class="field-label" for="cashName">Full Name</label>
-              <input class="field-input" id="cashName" type="text" placeholder="Elena Vance" autocomplete="name" />
-              <span class="field-error" data-err="cashName"></span>
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="cashPhone">Phone Number</label>
-              <input class="field-input" id="cashPhone" type="tel" placeholder="+1 555 234 5678" autocomplete="tel" />
-              <span class="field-error" data-err="cashPhone"></span>
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="cashAddress">Delivery Address</label>
-              <input class="field-input" id="cashAddress" type="text" placeholder="142 Fifth Avenue, Suite 4B" autocomplete="street-address" />
-              <span class="field-error" data-err="cashAddress"></span>
-            </div>
-          `;
-
-        cartBody.innerHTML = `
-          <div>${itemsHtml}</div>
-          <div class="checkout-box">
-            <span class="field-label">Payment Method</span>
-            <div class="pay-methods">
-              <button type="button" class="pay-option ${paymentMethod === 'card' ? 'is-active' : ''}" data-pay="card">
-                <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-                <span>Credit Card</span>
-              </button>
-              <button type="button" class="pay-option ${paymentMethod === 'cash' ? 'is-active' : ''}" data-pay="cash">
-                <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
-                <span>Cash</span>
-              </button>
-            </div>
-            <form id="checkoutForm" novalidate>${payFieldsHtml}</form>
-          </div>
-        `;
-
-        // Auto-format card number & expiry
-        const numInput = document.getElementById('cardNumber');
-        if (numInput) {
-          numInput.addEventListener('input', () => {
-            const digits = numInput.value.replace(/\D/g, '').slice(0, 16);
-            numInput.value = digits.replace(/(.{4})/g, '$1 ').trim();
-          });
-        }
-        const expInput = document.getElementById('cardExpiry');
-        if (expInput) {
-          expInput.addEventListener('input', () => {
-            const d = expInput.value.replace(/\D/g, '').slice(0, 4);
-            expInput.value = d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d;
-          });
-        }
-      }
-
-      function setFieldErr(id, msg) {
-        const inp = document.getElementById(id);
-        const err = cartBody.querySelector(`[data-err="${id}"]`);
-        if (inp) inp.classList.toggle('is-invalid', Boolean(msg));
-        if (err) err.textContent = msg || '';
-      }
-
-      function validateCheckout() {
-        let valid = true;
-        if (paymentMethod === 'card') {
-          const name = (document.getElementById('cardName')?.value || '').trim();
-          const num = (document.getElementById('cardNumber')?.value || '').replace(/\s+/g, '');
-          const exp = (document.getElementById('cardExpiry')?.value || '').trim();
-          const cvv = (document.getElementById('cardCvv')?.value || '').trim();
-
-          if (!/^[a-zA-Z\s'.-]{2,}$/.test(name)) {
-            setFieldErr('cardName', 'Enter the cardholder name (letters only).');
-            valid = false;
-          } else setFieldErr('cardName', '');
-
-          if (!/^\d{13,16}$/.test(num) || !luhnCheck(num)) {
-            setFieldErr('cardNumber', 'Enter a valid card number.');
-            valid = false;
-          } else setFieldErr('cardNumber', '');
-
-          const expMatch = exp.match(/^(0[1-9]|1[0-2])\/(\d{2})$/);
-          if (!expMatch) {
-            setFieldErr('cardExpiry', 'Use MM/YY format.');
-            valid = false;
-          } else {
-            const mm = parseInt(expMatch[1], 10);
-            const yy = 2000 + parseInt(expMatch[2], 10);
-            const now = new Date();
-            const curYm = now.getFullYear() * 12 + (now.getMonth() + 1);
-            if (yy * 12 + mm < curYm) {
-              setFieldErr('cardExpiry', 'Card has expired.');
-              valid = false;
-            } else setFieldErr('cardExpiry', '');
-          }
-
-          if (!/^\d{3,4}$/.test(cvv)) {
-            setFieldErr('cardCvv', 'Enter 3 or 4 digits.');
-            valid = false;
-          } else setFieldErr('cardCvv', '');
         } else {
-          const name = (document.getElementById('cashName')?.value || '').trim();
-          const phone = (document.getElementById('cashPhone')?.value || '').replace(/[\s()-]/g, '');
-          const addr = (document.getElementById('cashAddress')?.value || '').trim();
-
-          if (name.length < 2) {
-            setFieldErr('cashName', 'Enter your full name.');
-            valid = false;
-          } else setFieldErr('cashName', '');
-
-          if (!/^\+?\d{7,15}$/.test(phone)) {
-            setFieldErr('cashPhone', 'Enter a valid phone number (7–15 digits).');
-            valid = false;
-          } else setFieldErr('cashPhone', '');
-
-          if (addr.length < 6) {
-            setFieldErr('cashAddress', 'Enter your delivery address.');
-            valid = false;
-          } else setFieldErr('cashAddress', '');
+          Store.addToCart(id, size, 1);
+          updateLiveTotals();
         }
-        return valid;
+        if (notify) {
+          showToast(`${p.name} (Size ${size}) added to bag`);
+        }
+        return true;
       }
 
-      cartBody.addEventListener('click', (e) => {
-        const inc = e.target.closest('[data-qty-inc]');
-        if (inc) {
-          const id = inc.dataset.qtyInc;
-          cart.set(id, (cart.get(id) || 0) + 1);
-          renderCartDrawer();
-          return;
-        }
-        const dec = e.target.closest('[data-qty-dec]');
-        if (dec) {
-          const id = dec.dataset.qtyDec;
-          const next = (cart.get(id) || 1) - 1;
-          if (next <= 0) cart.delete(id);
-          else cart.set(id, next);
-          renderCartDrawer();
-          return;
-        }
-        const payBtn = e.target.closest('[data-pay]');
-        if (payBtn) {
-          paymentMethod = payBtn.dataset.pay;
-          renderCartDrawer();
-        }
-      });
-
-      placeOrderBtn.addEventListener('click', () => {
-        if (!validateCheckout()) return;
-        const { total } = getCartTotals();
-        orderConfirmedRef = {
-          ref: 'SPH-' + Math.floor(100000 + Math.random() * 900000),
-          method: paymentMethod === 'card' ? 'Credit Card' : 'Cash on Delivery',
-          total
-        };
-        cart.clear();
-        renderCartDrawer();
-      });
-
-      function openCart() {
-        renderCartDrawer();
-        cartBackdrop.classList.add('is-open');
-        cartBackdrop.setAttribute('aria-hidden', 'false');
-      }
-
-      function closeCart() {
-        cartBackdrop.classList.remove('is-open');
-        cartBackdrop.setAttribute('aria-hidden', 'true');
-      }
-
-      document.getElementById('openBagBtn').addEventListener('click', openCart);
-      document.getElementById('navBagBtn').addEventListener('click', openCart);
-      document.getElementById('closeCartBtn').addEventListener('click', closeCart);
-      cartBackdrop.addEventListener('click', (e) => {
-        if (e.target === cartBackdrop) closeCart();
+      document.getElementById('openBagBtn').addEventListener('click', () => {
+        if (window.SapheiraBag) window.SapheiraBag.open();
       });
 
       window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          closeTryon();
-          closeCart();
+        if (e.key === 'Escape') closeTryon();
+      });
+
+      // Live sync if products are edited in dashboard.html or ordered in bag drawer
+      function refreshCatalog() {
+        PRODUCTS = Store.getProducts();
+        renderProducts();
+        buildModelLayersAndChips();
+        syncTryonUI();
+        updateLiveTotals();
+      }
+      window.addEventListener('storage', (e) => {
+        if (e.key === Store.KEYS.products) {
+          refreshCatalog();
         }
       });
+      window.addEventListener('sapheira:products-updated', refreshCatalog);
 
       document.querySelectorAll('a[href="#"]').forEach((a) => {
         a.addEventListener('click', (e) => e.preventDefault());
       });
 
+      renderProducts();
+      buildModelLayersAndChips();
       updateLiveTotals();
     })();
   </script>

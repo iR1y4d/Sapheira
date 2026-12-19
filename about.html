@@ -751,12 +751,18 @@
           <line x1="16" y1="16" x2="20" y2="20" />
         </svg>
       </button>
-      <button type="button" class="nav-icon-btn" aria-label="Account">
+      <button type="button" class="nav-icon-btn" id="navBagBtn" aria-label="Open shopping bag">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 7h12l-1 13H7L6 7z" />
+          <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+        </svg>
+      </button>
+      <a href="dashboard.html" class="nav-icon-btn" aria-label="Admin Dashboard" title="Admin Login / Dashboard">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="8" r="4" />
           <path d="M5 20a7 7 0 0 1 14 0" />
         </svg>
-      </button>
+      </a>
     </div>
   </nav>
 
@@ -1514,5 +1520,7 @@
       waitForAssets().then(playIntro);
     })();
   </script>
+  <script src="./store.js"></script>
+  <script src="./bag.js"></script>
 </body>
 </html>
