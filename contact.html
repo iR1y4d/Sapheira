@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Sapheira — Get in Touch</title>
+  <meta name="description" content="Connect with the House of Sapheira — private concierge, flagship salon, and bespoke inquiries." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%232f5bd6' d='M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z'/%3E%3C/svg%3E" />
+  <link rel="preload" as="image" href="./assests/phone.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400..900&display=block" rel="stylesheet" />
+  <style>
+    :root {
+      --dark: #020610;
+      --light: #e9edf5;
+      --bg: #dce4f2;
+      --bg-2: #f5f7fc;
+      --ink: #070d1c;
+      --muted: #4d5568;
+      --grey: #b9c0cf;
+      --ghost: #c7d0e2;
+      --accent: #1e3a8a;
+      --gold: #b89b5e;
+      --ruby: #991b33;
+      --card-bg: #00030e;
+      --u: min(100vw / 1440, 100svh / 956);
+    }
+
+    @media (max-width: 820px) {
+      :root {
+        --u: calc(100vw / 390);
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      min-height: 100%;
+    }
+
+    body {
+      background: var(--dark);
+      color: var(--ink);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 400;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    button {
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Unified Sapheira Fixed Nav */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 82px;
+      background: rgba(2, 6, 16, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 46px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.4em;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #fff;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .nav-logo svg {
+      width: 0.85em;
+      height: 0.85em;
+      fill: #fff;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 44px;
+      font-size: 19px;
+      letter-spacing: 0.02em;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .nav-links a {
+      opacity: 0.72;
+      transition: opacity 0.25s ease;
+    }
+
+    .nav-links a.active,
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      opacity: 1;
+    }
+
+    .nav-icons {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.25s ease;
+    }
+
+    .nav-icon-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-icon-btn svg {
+      width: 46%;
+      height: 46%;
+      stroke: #fff;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* === SECTION 1: HERO (exact journal.html sizing & background) === */
+    .stage-wrap {
+      padding-top: 94px;
+      margin-top: calc(8 * var(--u));
+      background: var(--dark);
+    }
+
+    .hero {
+      position: relative;
+      height: calc(100svh - 110px);
+      min-height: 600px;
+      max-height: 920px;
+      margin: 0 calc(8 * var(--u));
+      border-radius: calc(24 * var(--u));
+      overflow: hidden;
+      background:
+        radial-gradient(60% 55% at 50% 45%, #ffffff 0%, rgba(255, 255, 255, 0) 70%),
+        linear-gradient(180deg, var(--bg) 0%, var(--light) 48%, var(--bg-2) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Soft ceiling eyelet / mount where the coiled phone cord hangs */
+    .cord-mount {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 16px;
+      border-radius: 0 0 24px 24px;
+      background: linear-gradient(180deg, #070d1c 0%, #1e3a8a 100%);
+      box-shadow: 0 6px 14px rgba(7, 13, 28, 0.25);
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .cord-mount::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 4px;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    /* Subtle architectural rays echoing home hero */
+    .hero-rays {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Subtle sapphire aura behind the hanging phone */
+    .phone-glow {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      width: min(46vw, 480px);
+      height: min(46vw, 480px);
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(30, 58, 138, 0.2) 0%,
+        rgba(58, 116, 255, 0.08) 48%,
+        transparent 72%
+      );
+      filter: blur(18px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Fantasy Calligraphy Headline — writes in smoothly behind & around the cord */
+    .hero-script-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 clamp(18px, 4vw, 64px);
+      pointer-events: none;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.42em;
+      color: var(--accent);
+      margin-bottom: 10px;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: softFadeUp 0.7s ease 0.2s forwards;
+    }
+
+    .hero-fantasy-title {
+      font-family: 'Great Vibes', 'Playfair Display', cursive;
+      font-weight: 400;
+      font-size: clamp(78px, 14.5vw, 224px);
+      line-height: 1.05;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      padding: 0.08em 0.14em;
+      text-shadow: 0 10px 30px rgba(30, 58, 138, 0.08);
+      clip-path: inset(0 100% 0 0);
+      opacity: 0.2;
+      animation: inkWrite 1.75s cubic-bezier(0.32, 0.06, 0.22, 1) 0.35s forwards;
+    }
+
+    .hero-subline {
+      margin-top: clamp(6px, 1vw, 18px);
+      font-size: clamp(14px, 1.35vw, 19px);
+      font-style: italic;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: softFadeUp 0.8s ease 1.35s forwards;
+    }
+
+    .hero-side-split {
+      position: absolute;
+      left: clamp(22px, 3.6vw, 56px);
+      right: clamp(22px, 3.6vw, 56px);
+      bottom: clamp(24px, 3.2vw, 42px);
+      z-index: 5;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      pointer-events: none;
+    }
+
+    .hero-side-note {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      color: rgba(7, 13, 28, 0.62);
+      line-height: 1.65;
+      opacity: 0;
+      animation: softFadeUp 0.7s ease 1.65s forwards;
+    }
+
+    .hero-scroll-cta {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: var(--dark);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      box-shadow: 0 12px 26px rgba(7, 13, 28, 0.18);
+      opacity: 0;
+      animation: softFadeUp 0.7s ease 1.65s forwards;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .hero-scroll-cta:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .hero-scroll-cta svg {
+      width: 14px;
+      height: 14px;
+      stroke: #fff;
+      stroke-width: 1.8;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Hanging Phone Assembly — pinned at exact top-edge cord coordinate (35.2% of image width) */
+    .phone-rig {
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      z-index: 4;
+      height: min(82%, 700px);
+      aspect-ratio: 291 / 1264;
+      transform-origin: 35.2% 0;
+      transform: translateX(-35.2%) rotate(0deg);
+      pointer-events: auto;
+      cursor: grab;
+      will-change: transform;
+    }
+
+    .phone-rig:active {
+      cursor: grabbing;
+    }
+
+    .phone-drop {
+      width: 100%;
+      height: 100%;
+      transform: translateY(-14%);
+      opacity: 0;
+      animation: phoneDropIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+    }
+
+    .phone-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 28px 34px rgba(7, 13, 28, 0.26));
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Quick floating call pill directly beside the phone */
+    .hero-call-chip {
+      position: absolute;
+      left: calc(50% + clamp(54px, 7vw, 112px));
+      top: 66%;
+      z-index: 5;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(7, 13, 28, 0.12);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      box-shadow: 0 10px 24px rgba(7, 13, 28, 0.08);
+      opacity: 0;
+      animation: softFadeUp 0.7s ease 1.75s forwards;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+
+    .hero-call-chip:hover {
+      background: var(--dark);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .hero-call-chip .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    @keyframes inkWrite {
+      from {
+        clip-path: inset(0 100% 0 0);
+        opacity: 0.2;
+      }
+      12% {
+        opacity: 1;
+      }
+      to {
+        clip-path: inset(0 0% 0 0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes softFadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes phoneDropIn {
+      from {
+        opacity: 0;
+        transform: translateY(-18%);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* === SECTION 2: CONTACT DETAILS & PRIVATE INQUIRY (compact luxury dark panel) === */
+    .contact-sec {
+      padding: calc(16 * var(--u)) 0;
+      background: var(--dark);
+    }
+
+    .contact-panel {
+      margin: 0 calc(8 * var(--u));
+      border-radius: calc(24 * var(--u));
+      background:
+        radial-gradient(50% 60% at 88% 12%, rgba(30, 58, 138, 0.24) 0%, transparent 65%),
+        radial-gradient(40% 50% at 10% 90%, rgba(184, 155, 94, 0.1) 0%, transparent 60%),
+        var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #fff;
+      padding: clamp(44px, 5vw, 76px) clamp(26px, 5vw, 72px) 34px;
+    }
+
+    .contact-grid {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(36px, 5vw, 76px);
+      align-items: start;
+    }
+
+    .contact-eyebrow {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.42em;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .contact-heading {
+      font-size: clamp(36px, 4.2vw, 56px);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .contact-lead {
+      font-size: 16px;
+      line-height: 1.68;
+      color: var(--grey);
+      max-width: 470px;
+      margin-bottom: 34px;
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .info-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      align-items: start;
+    }
+
+    .info-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      color: rgba(255, 255, 255, 0.54);
+      padding-top: 4px;
+    }
+
+    .info-content {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #fff;
+    }
+
+    .info-sub {
+      display: block;
+      font-size: 13px;
+      color: var(--grey);
+      margin-top: 3px;
+    }
+
+    .phone-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .phone-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .phone-link {
+      font-size: 17px;
+      color: #fff;
+      transition: color 0.2s ease;
+    }
+
+    .phone-link:hover {
+      color: var(--gold);
+    }
+
+    .copy-pill {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: rgba(255, 255, 255, 0.78);
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .copy-pill:hover {
+      background: #fff;
+      color: var(--dark);
+      border-color: #fff;
+    }
+
+    .social-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .social-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .social-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Right Column: Minimal Private Note Card */
+    .inquiry-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      padding: clamp(26px, 3vw, 38px);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .inquiry-title {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .inquiry-sub {
+      font-size: 14px;
+      color: var(--grey);
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: rgba(255, 255, 255, 0.65);
+      margin-bottom: 6px;
+    }
+
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      padding: 0 14px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(2, 6, 16, 0.6);
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .field-select option {
+      background: #070d1c;
+      color: #fff;
+    }
+
+    .field-textarea {
+      height: 108px;
+      padding: 12px 14px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      border-color: var(--gold);
+      background: rgba(2, 6, 16, 0.85);
+    }
+
+    .field-input.is-invalid, .field-textarea.is-invalid {
+      border-color: #d94a64;
+    }
+
+    .field-error {
+      min-height: 16px;
+      font-size: 12px;
+      color: #f38ba0;
+      margin-bottom: 8px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      height: 48px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: filter 0.25s ease, transform 0.2s ease;
+    }
+
+    .submit-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .note-success {
+      text-align: center;
+      padding: 36px 12px;
+    }
+
+    .note-success h3 {
+      font-family: 'Great Vibes', 'Playfair Display', cursive;
+      font-size: 52px;
+      font-weight: 400;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .note-success p {
+      font-size: 15px;
+      color: var(--grey);
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    /* Compact footer inside Section 2 */
+    .mini-footer {
+      max-width: 1240px;
+      margin: 46px auto 0;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.55);
+      letter-spacing: 0.06em;
+    }
+
+    .mini-footer-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .mini-footer-links a:hover {
+      color: #fff;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle Copy Toast */
+    .demo-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translate(-50%, 12px);
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(7, 13, 28, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .demo-toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* === MOBILE (<= 820px) === */
+    @media (max-width: 820px) {
+      .nav {
+        height: auto;
+        padding: 14px 18px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .nav-logo {
+        font-size: 22px;
+      }
+
+      .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 14px;
+        font-size: 12.5px;
+        padding-top: 6px;
+      }
+
+      .nav-icon-btn {
+        width: 32px;
+        height: 32px;
+      }
+
+      .stage-wrap {
+        height: calc(max(calc(760 * var(--u)), 100svh) + 94px);
+        padding-top: calc(94px + 8 * var(--u));
+        margin-top: 0;
+      }
+
+      .hero {
+        height: calc(100% - 8px);
+        min-height: 540px;
+        margin: 0 calc(8 * var(--u));
+        border-radius: calc(24 * var(--u));
+      }
+
+      .phone-rig {
+        height: min(64%, 460px);
+      }
+
+      .hero-fantasy-title {
+        font-size: clamp(66px, 21vw, 118px);
+      }
+
+      .hero-call-chip {
+        display: none;
+      }
+
+      .hero-side-split {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 14px;
+        bottom: 22px;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .info-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .hero-fantasy-title,
+      .hero-eyebrow,
+      .hero-subline,
+      .hero-side-note,
+      .hero-scroll-cta,
+      .hero-call-chip,
+      .phone-drop,
+      .reveal {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Primary navigation">
+    <a href="index.html" class="nav-logo" aria-label="Sapheira Home">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 1l3 5-3 5-3-5zM12 13l3 5-3 5-3-5zM1 12l5-3 5 3-5 3zM13 12l5-3 5 3-5 3z" />
+      </svg>
+      <span>Sapheira</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="gemstones.html">Gemstones</a>
+      <a href="journal.html">Journal</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="active">Contact</a>
+    </div>
+    <div class="nav-icons">
+      <button type="button" class="nav-icon-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="16" y1="16" x2="20" y2="20" />
+        </svg>
+      </button>
+      <button type="button" class="nav-icon-btn" id="navBagBtn" aria-label="Open shopping bag">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 7h12l-1 13H7L6 7z" />
+          <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+        </svg>
+      </button>
+      <a href="dashboard.html" class="nav-icon-btn" aria-label="Admin Dashboard" title="Admin Login / Dashboard">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M5 20a7 7 0 0 1 14 0" />
+        </svg>
+      </a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Section 1: Hanging Phone Hero -->
+    <section class="stage-wrap" aria-label="Get in touch hero">
+      <div class="hero" id="contactHero">
+        <div class="cord-mount" aria-hidden="true"></div>
+
+        <svg class="hero-rays" viewBox="0 0 1408 924" preserveAspectRatio="none" aria-hidden="true">
+          <g stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.1" vector-effect="non-scaling-stroke">
+            <line x1="704" y1="0" x2="120" y2="924" />
+            <line x1="704" y1="0" x2="410" y2="924" />
+            <line x1="704" y1="0" x2="998" y2="924" />
+            <line x1="704" y1="0" x2="1288" y2="924" />
+          </g>
+        </svg>
+
+        <div class="phone-glow" aria-hidden="true"></div>
+
+        <div class="hero-script-layer">
+          <p class="hero-eyebrow">Private Concierge &middot; Sapheira</p>
+          <h1 class="hero-fantasy-title">Say Hello</h1>
+          <p class="hero-subline">One quiet line connects you to our atelier.</p>
+        </div>
+
+        <div class="phone-rig" id="phoneRig" role="button" tabindex="0" aria-label="Sapheira hanging telephone — click to swing">
+          <div class="phone-drop">
+            <img class="phone-img" src="./assests/phone.png" alt="Royal blue Sapheira concierge telephone hanging from its coiled cord" />
+          </div>
+        </div>
+
+        <a href="tel:+33142685510" class="hero-call-chip" aria-label="Call private concierge">
+          <span class="dot" aria-hidden="true"></span>
+          <span>+33 1 42 68 55 10</span>
+        </a>
+
+        <div class="hero-side-split">
+          <p class="hero-side-note">
+            42 Place Vend&ocirc;me &middot; Paris<br />
+            Tue &ndash; Sat &middot; 10:30 &ndash; 19:00
+          </p>
+          <a href="#details" class="hero-scroll-cta">
+            <span>Reach the House</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <polyline points="6 13 12 19 18 13" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Store Location, Phone Numbers, Social Links & Quick Inquiry -->
+    <section class="contact-sec" id="details" aria-label="Store details and contact form">
+      <div class="contact-panel">
+        <div class="contact-grid">
+          <!-- Left: House Information -->
+          <div class="reveal">
+            <p class="contact-eyebrow">Get in Touch</p>
+            <h2 class="contact-heading">Visit the House</h2>
+            <p class="contact-lead">
+              Whether you are arranging a private viewing, exploring a bespoke solitaire, or checking an existing piece, our salon responds with quiet care.
+            </p>
+
+            <div class="info-list">
+              <div class="info-row">
+                <span class="info-label">Location</span>
+                <div class="info-content">
+                  Sapheira Flagship Salon<br />
+                  42 Place Vend&ocirc;me, Suite 3A, 75001 Paris
+                  <span class="info-sub">Tuesday &ndash; Saturday &middot; 10:30 &ndash; 19:00 (Private appointments available)</span>
+                </div>
+              </div>
+
+              <div class="info-row">
+                <span class="info-label">Telephone</span>
+                <div class="info-content">
+                  <div class="phone-line">
+                    <a href="tel:+33142685510" class="phone-link">+33 1 42 68 55 10</a>
+                    <button type="button" class="copy-pill" data-copy="+33 1 42 68 55 10">Copy</button>
+                  </div>
+                  <span class="info-sub" style="margin-bottom:10px;">Private Concierge &amp; Orders</span>
+                  <div class="phone-line">
+                    <a href="tel:+33142685524" class="phone-link">+33 1 42 68 55 24</a>
+                    <button type="button" class="copy-pill" data-copy="+33 1 42 68 55 24">Copy</button>
+                  </div>
+                  <span class="info-sub">Bespoke Bridal &amp; Salon Bookings</span>
+                </div>
+              </div>
+
+              <div class="info-row">
+                <span class="info-label">Electronic</span>
+                <div class="info-content">
+                  <div class="phone-line">
+                    <a href="mailto:concierge@sapheira.com" class="phone-link">concierge@sapheira.com</a>
+                    <button type="button" class="copy-pill" data-copy="concierge@sapheira.com">Copy</button>
+                  </div>
+                  <span class="info-sub">Replies within one business day</span>
+                </div>
+              </div>
+
+              <div class="info-row">
+                <span class="info-label">Follow</span>
+                <div class="social-row">
+                  <a href="#" class="social-btn" aria-label="Sapheira on Instagram" title="Instagram">
+                    <svg viewBox="0 0 24 24">
+                      <rect x="3" y="3" width="18" height="18" rx="5" />
+                      <circle cx="12" cy="12" r="4" />
+                      <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+                    </svg>
+                  </a>
+                  <a href="#" class="social-btn" aria-label="Sapheira on Pinterest" title="Pinterest">
+                    <svg viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M10.5 19l1.2-6.5M9.5 11.8c-.4-2.2 1.1-4.3 3.4-4.3 2.1 0 3.3 1.4 3.3 3.3 0 2.3-1.2 4-2.8 4-.8 0-1.4-.5-1.3-1.4" />
+                    </svg>
+                  </a>
+                  <a href="#" class="social-btn" aria-label="Sapheira on X" title="X">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M4 4l16 16M20 4L4 20" />
+                    </svg>
+                  </a>
+                  <a href="https://wa.me/33142685510" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Sapheira on WhatsApp" title="WhatsApp">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Private Note Form -->
+          <div class="inquiry-card reveal" id="inquiryCard">
+            <h3 class="inquiry-title">Leave a Note</h3>
+            <p class="inquiry-sub">Share a moment, a question, or a preferred date to visit the salon.</p>
+
+            <form id="contactForm" novalidate>
+              <div class="field-row">
+                <div class="field-group">
+                  <label class="field-label" for="ctName">Full Name *</label>
+                  <input class="field-input" id="ctName" type="text" placeholder="Elena Vance" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="ctEmail">Email *</label>
+                  <input class="field-input" id="ctEmail" type="email" placeholder="elena@example.com" />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="ctTopic">Inquiry</label>
+                <select class="field-select" id="ctTopic">
+                  <option value="Private Viewing">Private Salon Viewing</option>
+                  <option value="Bespoke Piece">Bespoke Ring or Parure</option>
+                  <option value="Order Concierge">Existing Order Assistance</option>
+                  <option value="General">General Question</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="ctMessage">Message *</label>
+                <textarea class="field-textarea" id="ctMessage" placeholder="Tell us how we may assist you..."></textarea>
+              </div>
+
+              <p class="field-error" id="contactError" role="alert"></p>
+              <button type="submit" class="submit-btn">Send Note</button>
+            </form>
+          </div>
+        </div>
+
+        <footer class="mini-footer">
+          <span>&copy; 2026 Sapheira &middot; Hand-set in Platinum</span>
+          <div class="mini-footer-links">
+            <a href="index.html">Home</a>
+            <a href="gemstones.html">Gemstones</a>
+            <a href="journal.html">Journal</a>
+            <a href="about.html">About</a>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <div class="demo-toast" id="demoToast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const rmQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const demoToast = document.getElementById('demoToast');
+      let toastTimer = 0;
+
+      function showToast(msg) {
+        demoToast.textContent = msg;
+        demoToast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => demoToast.classList.remove('show'), 2100);
+      }
+
+      // === 1. HANGING PHONE PENDULUM PHYSICS ===
+      const hero = document.getElementById('contactHero');
+      const phoneRig = document.getElementById('phoneRig');
+      let angle = -9.5; // Initial drop swing angle in degrees
+      let vel = 0;
+      let targetAngle = 0;
+      let lastTs = performance.now();
+      let gentleClock = 0;
+
+      function stepPendulum(now) {
+        if (rmQuery.matches) {
+          phoneRig.style.transform = 'translateX(-35.2%) rotate(0deg)';
+          return;
+        }
+        const dt = Math.min(0.05, (now - lastTs) / 1000);
+        lastTs = now;
+        gentleClock += dt;
+
+        // Very soft ambient breeze around targetAngle
+        const breeze = Math.sin(gentleClock * 1.15) * 1.15;
+        const stiffness = 12.5;
+        const damping = 1.65;
+        const accel = (targetAngle + breeze - angle) * stiffness - vel * damping;
+        vel += accel * dt;
+        angle += vel * dt;
+
+        phoneRig.style.transform = `translateX(-35.2%) rotate(${angle.toFixed(2)}deg)`;
+        requestAnimationFrame(stepPendulum);
+      }
+
+      if (!rmQuery.matches) {
+        requestAnimationFrame(stepPendulum);
+      } else {
+        phoneRig.style.transform = 'translateX(-35.2%) rotate(0deg)';
+      }
+
+      // Subtle mouse sway following horizontal pointer inside hero
+      hero.addEventListener('pointermove', (e) => {
+        if (rmQuery.matches || e.pointerType !== 'mouse') return;
+        const r = hero.getBoundingClientRect();
+        const nx = ((e.clientX - r.left) / Math.max(1, r.width)) * 2 - 1;
+        targetAngle = -nx * 4.5;
+      });
+
+      hero.addEventListener('pointerleave', () => {
+        targetAngle = 0;
+      });
+
+      function nudgePhone() {
+        if (rmQuery.matches) return;
+        vel += (vel >= 0 ? 1 : -1) * 28;
+      }
+
+      phoneRig.addEventListener('click', nudgePhone);
+      phoneRig.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          nudgePhone();
+        }
+      });
+
+      // === 2. SCROLL REVEAL FOR SECTION 2 ===
+      const revealEls = Array.from(document.querySelectorAll('.reveal'));
+      if ('IntersectionObserver' in window && !rmQuery.matches) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-in');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.16 });
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-in'));
+      }
+
+      // === 3. COPY PHONE / EMAIL BUTTONS ===
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const val = btn.dataset.copy;
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(val);
+            }
+            showToast(`Copied ${val}`);
+          } catch (_) {
+            showToast(val);
+          }
+        });
+      });
+
+      // === 4. QUICK INQUIRY FORM ===
+      const contactForm = document.getElementById('contactForm');
+      const inquiryCard = document.getElementById('inquiryCard');
+      const contactError = document.getElementById('contactError');
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameEl = document.getElementById('ctName');
+        const emailEl = document.getElementById('ctEmail');
+        const topicEl = document.getElementById('ctTopic');
+        const msgEl = document.getElementById('ctMessage');
+
+        [nameEl, emailEl, msgEl].forEach((el) => el.classList.remove('is-invalid'));
+        contactError.textContent = '';
+
+        const name = nameEl.value.trim();
+        const email = emailEl.value.trim();
+        const msg = msgEl.value.trim();
+
+        if (name.length < 2) {
+          nameEl.classList.add('is-invalid');
+          contactError.textContent = 'Please enter your name.';
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          emailEl.classList.add('is-invalid');
+          contactError.textContent = 'Please enter a valid email address.';
+          return;
+        }
+        if (msg.length < 6) {
+          msgEl.classList.add('is-invalid');
+          contactError.textContent = 'Please share a brief note before sending.';
+          return;
+        }
+
+        const safeName = name.replace(/[&<>"']/g, (c) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[c]));
+        const safeTopic = topicEl.value;
+
+        inquiryCard.innerHTML = `
+          <div class="note-success">
+            <h3>Thank you</h3>
+            <p>Your note regarding <strong>${safeTopic}</strong> has been received, ${safeName}.<br/>Our Paris concierge will reply shortly.</p>
+            <button type="button" class="submit-btn" id="sendAnotherBtn" style="max-width:220px;">Send Another Note</button>
+          </div>
+        `;
+        document.getElementById('sendAnotherBtn').addEventListener('click', () => {
+          window.location.reload();
+        });
+      });
+
+      document.querySelectorAll('a[href="#"]').forEach((a) => {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          if (a.classList.contains('social-btn')) {
+            showToast(`${a.title} — @sapheira.paris`);
+          }
+        });
+      });
+    })();
+  </script>
+  <script src="./store.js"></script>
+  <script src="./bag.js"></script>
+</body>
+</html>
